@@ -1,0 +1,265 @@
+<resources>
+    <!-- Factions -->
+    <string name="faction_human">人类</string>
+    <string name="faction_neutral">中立</string>
+    <string name="faction_synthetic">合成体</string>
+    <string name="faction_arachnid">蛛形族</string>
+    <string name="faction_crystallid">晶簇族</string>
+    <string name="faction_thermid">炎热族</string>
+    <string name="faction_amphibian">两栖族</string>
+    <string name="faction_mycelid">菌丝族</string>
+    <string name="faction_symbiont">共生体</string>
+
+    <!-- Humans (16) -->
+    <string name="card_human_00">步兵</string>
+    <string name="card_human_01">突击兵</string>
+    <string name="card_human_02">医疗兵</string>
+    <string name="card_human_03">生物技师</string>
+    <string name="card_human_04">狙击手</string>
+    <string name="card_human_05">神射手</string>
+    <string name="card_human_06">机械师</string>
+    <string name="card_human_07">工程师</string>
+    <string name="card_human_08">机枪手</string>
+    <string name="card_human_09">装甲车</string>
+    <string name="card_human_10">掷弹兵</string>
+    <string name="card_human_11">坦克</string>
+    <string name="card_human_12">伞兵</string>
+    <string name="card_human_13">奇袭兵</string>
+    <string name="card_human_14">特种兵</string>
+    <string name="card_human_15">突击队员</string>
+
+    <!-- Synthetics (16) -->
+    <string name="card_synth_00">自动机</string>
+    <string name="card_synth_01">百夫长</string>
+    <string name="card_synth_02">守护者</string>
+    <string name="card_synth_03">禁卫军</string>
+    <string name="card_synth_04">维修机器人</string>
+    <string name="card_synth_05">技术员</string>
+    <string name="card_synth_06">拦截机</string>
+    <string name="card_synth_07">战斗机</string>
+    <string name="card_synth_08">干扰器</string>
+    <string name="card_synth_09">阻断器</string>
+    <string name="card_synth_10">电容器</string>
+    <string name="card_synth_11">蓄能器</string>
+    <string name="card_synth_12">毁灭者</string>
+    <string name="card_synth_13">破坏者</string>
+    <string name="card_synth_14">发射器</string>
+    <string name="card_synth_15">瓦解者</string>
+
+    <!-- Arachnids (16) -->
+    <string name="card_arach_00">潜行蛛</string>
+    <string name="card_arach_01">织网蛛</string>
+    <string name="card_arach_02">喷吐蛛</string>
+    <string name="card_arach_03">酸液喷吐者</string>
+    <string name="card_arach_04">结茧蛛</string>
+    <string name="card_arach_05">纺丝蛛</string>
+    <string name="card_arach_06">编织者</string>
+    <string name="card_arach_07">捕网蛛</string>
+    <string name="card_arach_08">鱼叉蛛</string>
+    <string name="card_arach_09">陷阱蛛</string>
+    <string name="card_arach_10">甲壳蛛</string>
+    <string name="card_arach_11">棘背蛛</string>
+    <string name="card_arach_12">掘地蛛</string>
+    <string name="card_arach_13">深潜爬虫</string>
+    <string name="card_arach_14">粉碎蛛</string>
+    <string name="card_arach_15">撕裂蛛</string>
+
+    <!-- Crystallids (16) -->
+    <string name="card_cryst_00">碎晶灵</string>
+    <string name="card_cryst_01">针刺晶</string>
+    <string name="card_cryst_02">晶面体</string>
+    <string name="card_cryst_03">晶石碑</string>
+    <string name="card_cryst_04">光束晶</string>
+    <string name="card_cryst_05">折射晶</string>
+    <string name="card_cryst_06">共鸣晶</string>
+    <string name="card_cryst_07">谐振晶</string>
+    <string name="card_cryst_08">镜面晶</string>
+    <string name="card_cryst_09">反射晶</string>
+    <string name="card_cryst_10">晶刃者</string>
+    <string name="card_cryst_11">菱背晶</string>
+    <string name="card_cryst_12">星火晶</string>
+    <string name="card_cryst_13">闪光晶</string>
+    <string name="card_cryst_14">分裂晶</string>
+    <string name="card_cryst_15">碎裂者</string>
+
+    <!-- Thermids (16) -->
+    <string name="card_therm_00">余烬灵</string>
+    <string name="card_therm_01">灰烬兽</string>
+    <string name="card_therm_02">硬壳兽</string>
+    <string name="card_therm_03">熔渣兽</string>
+    <string name="card_therm_04">喷火者</string>
+    <string name="card_therm_05">持炬者</string>
+    <string name="card_therm_06">加热体</string>
+    <string name="card_therm_07">调温体</string>
+    <string name="card_therm_08">灼烧者</string>
+    <string name="card_therm_09">焚化者</string>
+    <string name="card_therm_10">掷火者</string>
+    <string name="card_therm_11">火山使</string>
+    <string name="card_therm_12">疾行炎兽</string>
+    <string name="card_therm_13">耀斑兽</string>
+    <string name="card_therm_14">熔炼者</string>
+    <string name="card_therm_15">熔炉巨兽</string>
+
+    <!-- Amphibians (16) -->
+    <string name="card_amph_00">矛兵</string>
+    <string name="card_amph_01">长枪兵</string>
+    <string name="card_amph_02">持盾者</string>
+    <string name="card_amph_03">甲鳃卫士</string>
+    <string name="card_amph_04">喷吐蛙</string>
+    <string name="card_amph_05">毒液喷吐者</string>
+    <string name="card_amph_06">治疗者</string>
+    <string name="card_amph_07">复苏者</string>
+    <string name="card_amph_08">跳跃者</string>
+    <string name="card_amph_09">腾跃兽</string>
+    <string name="card_amph_10">伏击者</string>
+    <string name="card_amph_11">绞杀者</string>
+    <string name="card_amph_12">掷泥者</string>
+    <string name="card_amph_13">泥沼怪</string>
+    <string name="card_amph_14">沼泽行者</string>
+    <string name="card_amph_15">泥潭巨兽</string>
+
+    <!-- Mycelids (16) -->
+    <string name="card_mycel_00">嫩芽</string>
+    <string name="card_mycel_01">根须灵</string>
+    <string name="card_mycel_02">多孔菌</string>
+    <string name="card_mycel_03">牛肝菌</string>
+    <string name="card_mycel_04">孢子灵</string>
+    <string name="card_mycel_05">散播者</string>
+    <string name="card_mycel_06">供养体</string>
+    <string name="card_mycel_07">滋养者</string>
+    <string name="card_mycel_08">编藤者</string>
+    <string name="card_mycel_09">荆棘丛</string>
+    <string name="card_mycel_10">马勃菌</string>
+    <string name="card_mycel_11">爆裂菌</string>
+    <string name="card_mycel_12">爬行藤</string>
+    <string name="card_mycel_13">地底根须</string>
+    <string name="card_mycel_14">蕈人</string>
+    <string name="card_mycel_15">真菌巨像</string>
+
+    <!-- Symbionts (16) -->
+    <string name="card_symb_00">连接者</string>
+    <string name="card_symb_01">融合者</string>
+    <string name="card_symb_02">遮蔽者</string>
+    <string name="card_symb_03">守护宿主</string>
+    <string name="card_symb_04">毒刺体</string>
+    <string name="card_symb_05">针刺宿主</string>
+    <string name="card_symb_06">供体</string>
+    <string name="card_symb_07">赐生者</string>
+    <string name="card_symb_08">蓄能宿主</string>
+    <string name="card_symb_09">传导者</string>
+    <string name="card_symb_10">攀附者</string>
+    <string name="card_symb_11">聚变体</string>
+    <string name="card_symb_12">伴生体</string>
+    <string name="card_symb_13">共生体</string>
+    <string name="card_symb_14">共鸣议会</string>
+    <string name="card_symb_15">共生联邦</string>
+
+    <!-- Neutrals (23) -->
+    <string name="card_neut_00">树人</string>
+    <string name="card_neut_01">稻草人</string>
+    <string name="card_neut_02">钢铁魔像</string>
+    <string name="card_neut_03">独眼巨人</string>
+    <string name="card_neut_04">石像鬼</string>
+    <string name="card_neut_05">风暴元素</string>
+    <string name="card_neut_06">美杜莎</string>
+    <string name="card_neut_07">巨魔</string>
+    <string name="card_neut_08">小精怪</string>
+    <string name="card_neut_09">火蜥蜴</string>
+    <string name="card_neut_10">蝎尾狮</string>
+    <string name="card_neut_11">巨龙</string>
+    <string name="card_neut_12">活化盔甲</string>
+    <string name="card_neut_13">喧闹鬼</string>
+    <string name="card_neut_14">武器之灵</string>
+    <string name="card_neut_15">骸骨战士</string>
+    <string name="card_neut_16">吞噬者</string>
+    <string name="card_neut_17">石化蜥蜴</string>
+    <string name="card_neut_18">狮鹫</string>
+    <string name="card_neut_19">斯芬克斯</string>
+    <string name="card_neut_20">灯神</string>
+    <string name="card_neut_21">比蒙巨兽</string>
+    <string name="card_neut_22">克拉肯海怪</string>
+    <!-- UI -->
+    <string name="app_title">船壳港：遭遇战</string>
+    <string name="menu_subtitle">选择玩家人数（2–5人）</string>
+    <string name="menu_players_count">%1$d 名玩家</string>
+    <string name="menu_start">开始遭遇战</string>
+    <string name="hud_round">第 %1$d 回合</string>
+    <string name="hud_deck">牌库：%1$d</string>
+    <string name="hud_trump">王牌阵营</string>
+    <string name="hud_credits">积分：%1$d</string>
+    <string name="player_you">你</string>
+    <string name="player_bot">电脑 %1$d</string>
+    <string name="role_attacker">攻</string>
+    <string name="role_defender">守</string>
+    <string name="phase_attack_you">你的进攻：打出 1 张牌</string>
+    <string name="phase_defense_you">防守或收牌</string>
+    <string name="phase_throw_you">加牌（同阵营）或跳过</string>
+    <string name="phase_bot_turn">%1$s 正在思考…</string>
+    <string name="btn_take">收牌</string>
+    <string name="btn_pass">完成 / 跳过</string>
+    <string name="btn_menu">菜单</string>
+    <string name="round_over_title">回合结束</string>
+    <string name="round_over_empty">胜利！%1$s 率先清空了手牌。</string>
+    <string name="round_over_overload">手牌过载（14+ 张）！%1$s 本回合落败。</string>
+    <string name="round_earned">+%1$d 积分（总计：%2$d）</string>
+    <string name="btn_next_round">下一回合</string>
+
+    <!-- Bot Personas -->
+    <string name="bot_name_1">维克斯（战术家）</string>
+    <string name="bot_name_2">凯拉（陷阱师）</string>
+    <string name="bot_name_3">格罗姆（狂战士）</string>
+    <string name="bot_name_4">妮克丝（诡术师）</string>
+    <string name="bot_short_1">维克斯</string>
+    <string name="bot_short_2">凯拉</string>
+    <string name="bot_short_3">格罗姆</string>
+    <string name="bot_short_4">妮克丝</string>
+
+    <string name="settings_title">设置与信息</string>
+    <string name="settings_language">语言：简体中文</string>
+    <string name="settings_collection">战士图鉴（151）</string>
+    <string name="btn_close">关闭</string>
+    <string name="btn_got_it">明白了，开始战斗！</string>
+
+    <string name="quick_rules_title">玩法简介（30秒速懂）</string>
+    <string name="quick_rule_1">• 目标：率先清空手牌（0张），或使对手手牌过载达到 14 张及以上。</string>
+    <string name="quick_rule_2">• 防守：使用同阵营且战力更高的牌、战力更高的中立牌，或任意王牌进行压制。王牌只能被战力更高的王牌压制。</string>
+    <string name="quick_rule_3">• 加牌：按顺时针方向，每次交锋最多可追加至 5 张进攻牌——必须与场上已有卡牌的阵营相同。</string>
+    <string name="quick_rule_4">• 补牌：每次交锋结束后，从进攻方开始按顺序将手牌补至 7 张。</string>
+    <string name="quick_rule_5">• 积分：1 战力 = 1 积分。过载落败者得 0 分（其余玩家按剩余手牌计分）。清空手牌的胜者获得所有对手剩余手牌的总战力积分。</string>
+
+    <string name="collection_title">战士图鉴</string>
+    <string name="collection_all">全部（151）</string>
+    <string name="card_tier_base">基础战士</string>
+    <string name="card_tier_upgraded">进阶战士</string>
+    <string name="card_tier_epic">史诗生物</string>
+    <string name="card_power_label">战力：%1$d</string>
+
+    <string name="match_over_title">比赛结束！</string>
+    <string name="match_winner_you">胜利！+1 奖杯 🏆</string>
+    <string name="match_winner_bot">胜者：%1$s</string>
+    <string name="btn_new_match">新比赛</string>
+
+    <string name="settings_full_rules">完整规则（V1.3）</string>
+    <string name="full_rules_title">船壳港：遭遇战 — 完整规则（V1.3）</string>
+    <string name="full_rules_body">1. 牌库与王牌阵营\n• 总牌库：151 张牌（8 大阵营 × 16 张 + 23 张中立牌）。\n• 单回合牌库数量 = 玩家人数 × 21 张（42 至 105 张）。每位玩家初始分发 7 张手牌。\n• 剩余牌库最底部一张牌的阵营即为本回合王牌阵营（若为中立牌则跳过）。\n\n2. 交锋阶段\n• 进攻：打出 1 张牌。\n• 防守：使用同阵营且战力严格更高的牌、战力严格更高的中立牌，或任意王牌进行压制。\n• 例外规则：王牌只能被战力严格更高的王牌压制。中立牌永远不会成为王牌。\n• 加牌：从进攻方开始按顺时针方向，玩家可追加与场上任意卡牌阵营相同的牌（进攻牌总数上限为 5 张）。\n• 收牌：若防守方选择收下场上所有牌，加牌阶段立即结束。\n\n3. 补牌与回合结束\n• 手牌过载（14+ 张）：每次行动后立即结算。过载玩家得 0 积分；其余玩家获得各自手牌的战力总和积分。\n• 补牌：从首名进攻方开始按行动顺序补牌，直至手牌达到 7 张。\n• 清空手牌（0 张）：补牌后进行结算。首位手牌为 0 的玩家获胜，并获得所有对手剩余手牌的总战力积分（其余玩家得 0 分）。\n\n4. 比赛胜利\n• 比赛目标：在连续回合中率先累计达到 5,000 积分。\n• 胜者与平局决胜：若多名玩家在同一回合达到 5,000+ 积分，总积分最高者获胜。若积分完全相同，则进行一场加赛决出胜负。\n• 奖励：比赛胜者获得 +1 奖杯 🏆。</string>
+
+    <string name="settings_sound_on">音效：开</string>
+    <string name="settings_sound_off">音效：关</string>
+    <string name="settings_music_on">音乐：开</string>
+    <string name="settings_music_off">音乐：关</string>
+    <string name="btn_exit_app">退出</string>
+
+    <string name="tour_step_1_title">牌库与王牌阵营</string>
+    <string name="tour_step_1_body">左上角显示当前回合数、牌库剩余张数以及本回合的王牌阵营（可压制任何非王牌）。</string>
+    <string name="tour_step_2_title">手牌上限与积分</string>
+    <string name="tour_step_2_body">注意手牌数量：达到 14 张将触发过载并输掉本回合。率先累计 5,000 Cr 赢得比赛！</string>
+    <string name="tour_step_3_title">交锋战场</string>
+    <string name="tour_step_3_body">进攻与防守卡牌在此交锋。防守或加牌阶段时，下方会出现“收牌”或“完成 / 跳过”按钮。</string>
+    <string name="tour_step_4_title">你的手牌</string>
+    <string name="tour_step_4_body">绿色边框的卡牌当前可以打出。左上角图标为阵营，右上角数字为战力。</string>
+    <string name="tour_skip">跳过</string>
+    <string name="tour_next">下一步 (%1$d/4)</string>
+    <string name="tour_done">完成！</string>
+    <string name="settings_hud_tour">界面导览 (HUD)</string>
+
+</resources>

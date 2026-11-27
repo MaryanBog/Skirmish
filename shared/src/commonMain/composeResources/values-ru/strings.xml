@@ -1,0 +1,264 @@
+<resources>
+    <!-- Фракции -->
+    <string name="faction_human">Люди</string>
+    <string name="faction_neutral">Независимые</string>
+    <string name="faction_synthetic">Синтетики</string>
+    <string name="faction_arachnid">Арахниды</string>
+    <string name="faction_crystallid">Кристаллиды</string>
+    <string name="faction_thermid">Термиды</string>
+    <string name="faction_amphibian">Амфибии</string>
+    <string name="faction_mycelid">Мицелиды</string>
+    <string name="faction_symbiont">Симбионты</string>
+
+    <!-- Люди (16) -->
+    <string name="card_human_00">Пехотинец</string>
+    <string name="card_human_01">Штурмовик</string>
+    <string name="card_human_02">Медик</string>
+    <string name="card_human_03">Биотехник</string>
+    <string name="card_human_04">Снайпер</string>
+    <string name="card_human_05">Меткий стрелок</string>
+    <string name="card_human_06">Механик</string>
+    <string name="card_human_07">Инженер</string>
+    <string name="card_human_08">Пулемётчик</string>
+    <string name="card_human_09">Броневик</string>
+    <string name="card_human_10">Гранатомётчик</string>
+    <string name="card_human_11">Танк</string>
+    <string name="card_human_12">Десантник</string>
+    <string name="card_human_13">Рейдер</string>
+    <string name="card_human_14">Спецназовец</string>
+    <string name="card_human_15">Коммандос</string>
+
+    <!-- Синтетики (16) -->
+    <string name="card_synth_00">Автоматон</string>
+    <string name="card_synth_01">Центурион</string>
+    <string name="card_synth_02">Страж</string>
+    <string name="card_synth_03">Преторианец</string>
+    <string name="card_synth_04">Ремонтник</string>
+    <string name="card_synth_05">Техник</string>
+    <string name="card_synth_06">Перехватчик</string>
+    <string name="card_synth_07">Истребитель</string>
+    <string name="card_synth_08">Глушитель</string>
+    <string name="card_synth_09">Блокиратор</string>
+    <string name="card_synth_10">Конденсатор</string>
+    <string name="card_synth_11">Аккумулятор</string>
+    <string name="card_synth_12">Разрушитель</string>
+    <string name="card_synth_13">Опустошитель</string>
+    <string name="card_synth_14">Излучатель</string>
+    <string name="card_synth_15">Дезинтегратор</string>
+
+    <!-- Арахниды (16) -->
+    <string name="card_arach_00">Ловчий</string>
+    <string name="card_arach_01">Тенётник</string>
+    <string name="card_arach_02">Плеватель</string>
+    <string name="card_arach_03">Кислотник</string>
+    <string name="card_arach_04">Коконщик</string>
+    <string name="card_arach_05">Прядильщик</string>
+    <string name="card_arach_06">Ткач</string>
+    <string name="card_arach_07">Паутинщик</string>
+    <string name="card_arach_08">Гарпунщик</string>
+    <string name="card_arach_09">Ловец</string>
+    <string name="card_arach_10">Панцирник</string>
+    <string name="card_arach_11">Бронеспин</string>
+    <string name="card_arach_12">Землерой</string>
+    <string name="card_arach_13">Глубинник</string>
+    <string name="card_arach_14">Крушитель</string>
+    <string name="card_arach_15">Потрошитель</string>
+
+    <!-- Кристаллиды (16) -->
+    <string name="card_cryst_00">Осколочник</string>
+    <string name="card_cryst_01">Игольник</string>
+    <string name="card_cryst_02">Гранник</string>
+    <string name="card_cryst_03">Монолит</string>
+    <string name="card_cryst_04">Лучевик</string>
+    <string name="card_cryst_05">Преломитель</string>
+    <string name="card_cryst_06">Резонатор</string>
+    <string name="card_cryst_07">Гармонизатор</string>
+    <string name="card_cryst_08">Зеркальник</string>
+    <string name="card_cryst_09">Отражатель</string>
+    <string name="card_cryst_10">Клинковик</string>
+    <string name="card_cryst_11">Алмазник</string>
+    <string name="card_cryst_12">Искра</string>
+    <string name="card_cryst_13">Вспышка</string>
+    <string name="card_cryst_14">Расщепитель</string>
+    <string name="card_cryst_15">Дробитель</string>
+
+    <!-- Термиды (16) -->
+    <string name="card_therm_00">Угольник</string>
+    <string name="card_therm_01">Жаровик</string>
+    <string name="card_therm_02">Корочник</string>
+    <string name="card_therm_03">Шлаковик</string>
+    <string name="card_therm_04">Пламенник</string>
+    <string name="card_therm_05">Факельщик</string>
+    <string name="card_therm_06">Тепловик</string>
+    <string name="card_therm_07">Регулятор</string>
+    <string name="card_therm_08">Обжигатель</string>
+    <string name="card_therm_09">Испепелитель</string>
+    <string name="card_therm_10">Искромёт</string>
+    <string name="card_therm_11">Вулканист</string>
+    <string name="card_therm_12">Бегун</string>
+    <string name="card_therm_13">Всполох</string>
+    <string name="card_therm_14">Плавильщик</string>
+    <string name="card_therm_15">Горнило</string>
+
+    <!-- Амфибии (16) -->
+    <string name="card_amph_00">Копейщик</string>
+    <string name="card_amph_01">Острожник</string>
+    <string name="card_amph_02">Щитоносец</string>
+    <string name="card_amph_03">Бронежабр</string>
+    <string name="card_amph_04">Плевун</string>
+    <string name="card_amph_05">Ядомёт</string>
+    <string name="card_amph_06">Целитель</string>
+    <string name="card_amph_07">Восстановитель</string>
+    <string name="card_amph_08">Прыгун</string>
+    <string name="card_amph_09">Скакун</string>
+    <string name="card_amph_10">Тенетник</string>
+    <string name="card_amph_11">Душитель</string>
+    <string name="card_amph_12">Иломёт</string>
+    <string name="card_amph_13">Топляк</string>
+    <string name="card_amph_14">Болотник</string>
+    <string name="card_amph_15">Трясинник</string>
+
+    <!-- Мицелиды (16) -->
+    <string name="card_mycel_00">Росток</string>
+    <string name="card_mycel_01">Корневик</string>
+    <string name="card_mycel_02">Трутовик</string>
+    <string name="card_mycel_03">Дубовик</string>
+    <string name="card_mycel_04">Споровик</string>
+    <string name="card_mycel_05">Рассеиватель</string>
+    <string name="card_mycel_06">Питатель</string>
+    <string name="card_mycel_07">Живитель</string>
+    <string name="card_mycel_08">Плетельщик</string>
+    <string name="card_mycel_09">Зарослевик</string>
+    <string name="card_mycel_10">Пороховик</string>
+    <string name="card_mycel_11">Взрывник</string>
+    <string name="card_mycel_12">Ползун</string>
+    <string name="card_mycel_13">Подкоренник</string>
+    <string name="card_mycel_14">Грибовик</string>
+    <string name="card_mycel_15">Грибоколосс</string>
+
+    <!-- Симбионты (16) -->
+    <string name="card_symb_00">Связник</string>
+    <string name="card_symb_01">Единитель</string>
+    <string name="card_symb_02">Покровник</string>
+    <string name="card_symb_03">Опекун</string>
+    <string name="card_symb_04">Жалоносец</string>
+    <string name="card_symb_05">Иглоносец</string>
+    <string name="card_symb_06">Донор</string>
+    <string name="card_symb_07">Кроводатель</string>
+    <string name="card_symb_08">Накопитель</string>
+    <string name="card_symb_09">Проводник</string>
+    <string name="card_symb_10">Сцепник</string>
+    <string name="card_symb_11">Срастатель</string>
+    <string name="card_symb_12">Спутник</string>
+    <string name="card_symb_13">Сопутник</string>
+    <string name="card_symb_14">Соборник</string>
+    <string name="card_symb_15">Содружество</string>
+
+    <!-- Независимые существа (23) -->
+    <string name="card_neut_00">Энт</string>
+    <string name="card_neut_01">Пугало</string>
+    <string name="card_neut_02">Железный голем</string>
+    <string name="card_neut_03">Циклоп</string>
+    <string name="card_neut_04">Горгулья</string>
+    <string name="card_neut_05">Грозовой элементаль</string>
+    <string name="card_neut_06">Медуза</string>
+    <string name="card_neut_07">Тролль</string>
+    <string name="card_neut_08">Гремлин</string>
+    <string name="card_neut_09">Саламандра</string>
+    <string name="card_neut_10">Мантикора</string>
+    <string name="card_neut_11">Дракон</string>
+    <string name="card_neut_12">Пустой доспех</string>
+    <string name="card_neut_13">Полтергейст</string>
+    <string name="card_neut_14">Оружейный дух</string>
+    <string name="card_neut_15">Гремучий скелет</string>
+    <string name="card_neut_16">Пожиратель</string>
+    <string name="card_neut_17">Василиск</string>
+    <string name="card_neut_18">Грифон</string>
+    <string name="card_neut_19">Сфинкс</string>
+    <string name="card_neut_20">Джинн</string>
+    <string name="card_neut_21">Бегемот</string>
+    <string name="card_neut_22">Кракен</string>
+    <!-- Интерфейс -->
+    <string name="app_title">HULLHAVEN: SKIRMISH</string>
+    <string name="menu_subtitle">Выберите количество игроков (2–5)</string>
+    <string name="menu_players_count">%1$d игроков</string>
+    <string name="menu_start">НАЧАТЬ БОЙ</string>
+    <string name="hud_round">Кон %1$d</string>
+    <string name="hud_deck">Колода: %1$d</string>
+    <string name="hud_trump">Козырь</string>
+    <string name="hud_credits">Кредиты: %1$d</string>
+    <string name="player_you">Вы</string>
+    <string name="player_bot">Бот %1$d</string>
+    <string name="role_attacker">АТАКА</string>
+    <string name="role_defender">ЗАЩИТА</string>
+    <string name="phase_attack_you">Ваш ход: выложите 1 карту</string>
+    <string name="phase_defense_you">Отбивайтесь или заберите стол</string>
+    <string name="phase_throw_you">Подкиньте карту той же расы или пасуйте</string>
+    <string name="phase_bot_turn">Ходит %1$s...</string>
+    <string name="btn_take">Взять карты</string>
+    <string name="btn_pass">Бито / Пас</string>
+    <string name="btn_menu">В меню</string>
+    <string name="round_over_title">Кон завершён</string>
+    <string name="round_over_empty">Победа! %1$s первым сбросил все карты.</string>
+    <string name="round_over_overload">Перегруз (14+ карт)! %1$s проиграл кон.</string>
+    <string name="round_earned">+%1$d Кр (Всего: %2$d)</string>
+    <string name="btn_next_round">Следующий кон</string>
+
+    <!-- Персонажи-боты -->
+    <string name="bot_name_1">Векс (Тактик)</string>
+    <string name="bot_name_2">Кайра (Загонщик)</string>
+    <string name="bot_name_3">Гром (Берсерк)</string>
+    <string name="bot_name_4">Никс (Хитрец)</string>
+    <string name="bot_short_1">Векс</string>
+    <string name="bot_short_2">Кайра</string>
+    <string name="bot_short_3">Гром</string>
+    <string name="bot_short_4">Никс</string>
+
+    <string name="settings_title">Настройки и справочник</string>
+    <string name="settings_language">Язык: Русский</string>
+    <string name="settings_collection">Коллекция бойцов (151)</string>
+    <string name="btn_close">Закрыть</string>
+    <string name="btn_got_it">Понятно, в бой!</string>
+
+    <string name="quick_rules_title">Как играть (за 30 секунд)</string>
+    <string name="quick_rule_1">• Цель кона: первым сбросить все карты (0) или довести соперника до перегруза (14+ карт).</string>
+    <string name="quick_rule_2">• Защита: бейте картой той же расы с большей Силой, Независимым с большей Силой или любым Козырем. Козырь бьётся только старшим козырем.</string>
+    <string name="quick_rule_3">• Подкидывание: по кругу до 5 атакующих карт за бой — только тех рас, что уже лежат на столе.</string>
+    <string name="quick_rule_4">• Добор: после боя все добирают до 7 карт по очереди, начиная с атакующего.</string>
+    <string name="quick_rule_5">• Кредиты: 1 Сила = 1 Кредит. При перегрузе (14+) проигравший получает 0, остальные — сумму Силы своих карт. При сбросе в 0 победитель забирает сумму Силы всех карт соперников.</string>
+
+    <string name="collection_title">Коллекция бойцов</string>
+    <string name="collection_all">Все (151)</string>
+    <string name="card_tier_base">Базовый боец</string>
+    <string name="card_tier_upgraded">Улучшенный боец</string>
+    <string name="card_tier_epic">Эпическое существо</string>
+    <string name="card_power_label">Сила: %1$d</string>
+    <string name="match_over_title">Матч завершён!</string>
+    <string name="match_winner_you">Победа! +1 Кубок 🏆</string>
+    <string name="match_winner_bot">Победитель: %1$s</string>
+    <string name="btn_new_match">Новый матч</string>
+
+    <string name="settings_full_rules">Полные правила (V1.3)</string>
+    <string name="full_rules_title">Hullhaven: Skirmish — Полные правила (V1.3)</string>
+    <string name="full_rules_body">1. КОЛОДА И КОЗЫРЬ\n• Общая колода: 151 карта (8 основных рас × 16 + 23 Независимых).\n• Колода на кон = Игроки × 21 карта (от 42 до 105). Каждому раздаётся по 7 карт.\n• Козырем становится раса нижней карты неиспользуемой части колоды (Независимые пропускаются).\n\n2. ФАЗЫ БОЯ\n• Атака: выкладывается 1 карта.\n• Защита: бьётся картой той же расы со строго большей Силой, картой Независимых со строго большей Силой или любым Козырем.\n• Исключение: Козырь бьётся только Козырем строго большей Силы. Независимые не бывают козырями.\n• Подкидывание: начиная с атакующего и далее по часовой стрелке можно подкидывать карты любых рас, уже лежащих на столе (максимум 5 атакующих карт за бой).\n• Взятие карт: если защищающийся забирает стол, подкидывание сразу прекращается.\n\n3. ДОБОР И ОКОНЧАНИЕ КОНА\n• Перегруз (14+ карт): проверяется сразу после действия. Игрок с 14+ картами проигрывает и получает 0 Кредитов, остальные — сумму Силы своих карт.\n• Добор: игроки добирают до 7 карт по очереди, начиная с первого атакующего.\n• Первый сброс (0 карт): проверяется после добора. Первый игрок с 0 карт побеждает и получает сумму Силы всех карт на руках у всех соперников (остальные — 0).\n\n4. ПОБЕДА В МАТЧЕ\n• Цель матча: первым набрать 5 000 Кредитов (или более) по итогам кона.\n• Победитель и тай-брейк: если порог в 5 000 Кредитов в одном коне превысили сразу несколько игроков, побеждает лидер с наибольшей суммой Кредитов. При точном равенстве играется решающий тай-брейк кон.\n• Награда: победитель матча получает +1 Кубок 🏆.</string>
+
+    <string name="settings_sound_on">Звуки: ВКЛ</string>
+    <string name="settings_sound_off">Звуки: ВЫКЛ</string>
+    <string name="settings_music_on">Музыка: ВКЛ</string>
+    <string name="settings_music_off">Музыка: ВЫКЛ</string>
+    <string name="btn_exit_app">Выход</string>
+
+    <string name="tour_step_1_title">Колода и Козырь</string>
+    <string name="tour_step_1_body">Слева вверху — номер кона, остаток карт в колоде и Козырная раса (бьёт любую некозырную карту).</string>
+    <string name="tour_step_2_title">Лимит карт и Кредиты</string>
+    <string name="tour_step_2_body">Следите за счётчиком карт: 14+ карт — это перегруз и проигрыш кона. Цель матча — набрать 5 000 Cr.</string>
+    <string name="tour_step_3_title">Игровой стол</string>
+    <string name="tour_step_3_body">Сюда выкладываются карты атаки и защиты. Во время защиты или подкидывания здесь появляется кнопка «Взять» или «Бито / Пас».</string>
+    <string name="tour_step_4_title">Ваши карты в руке</string>
+    <string name="tour_step_4_body">Карты с зелёной рамкой доступны для хода. Значок слева вверху — раса бойца, число справа — его Сила.</string>
+    <string name="tour_skip">Пропустить</string>
+    <string name="tour_next">Далее (%1$d/4)</string>
+    <string name="tour_done">Готово!</string>
+    <string name="settings_hud_tour">Обзор экрана (HUD)</string>
+
+</resources>

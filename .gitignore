@@ -1,0 +1,22 @@
+# Секреты и ключи
+*.jks
+*.keystore
+
+# Локальные настройки
+local.properties
+.idea/
+.gradle/
+.kotlin/
+build/
+captures/
+.DS_Store
+
+# Скомпилированные файлы
+*.aab
+*.apk
+*.ap_
+*.dex
+*.class
+
+# Файлы ОС
+Thumbs.db

@@ -1,0 +1,265 @@
+<resources>
+    <!-- Factions -->
+    <string name="faction_human">Humans</string>
+    <string name="faction_neutral">Neutrals</string>
+    <string name="faction_synthetic">Synthetics</string>
+    <string name="faction_arachnid">Arachnids</string>
+    <string name="faction_crystallid">Crystallids</string>
+    <string name="faction_thermid">Thermids</string>
+    <string name="faction_amphibian">Amphibians</string>
+    <string name="faction_mycelid">Mycelids</string>
+    <string name="faction_symbiont">Symbionts</string>
+
+    <!-- Humans (16) -->
+    <string name="card_human_00">Infantryman</string>
+    <string name="card_human_01">Stormtrooper</string>
+    <string name="card_human_02">Medic</string>
+    <string name="card_human_03">Biotechnician</string>
+    <string name="card_human_04">Sniper</string>
+    <string name="card_human_05">Marksman</string>
+    <string name="card_human_06">Mechanic</string>
+    <string name="card_human_07">Engineer</string>
+    <string name="card_human_08">Machine Gunner</string>
+    <string name="card_human_09">Armored Car</string>
+    <string name="card_human_10">Grenadier</string>
+    <string name="card_human_11">Tank</string>
+    <string name="card_human_12">Paratrooper</string>
+    <string name="card_human_13">Raider</string>
+    <string name="card_human_14">Spec Ops</string>
+    <string name="card_human_15">Commando</string>
+
+    <!-- Synthetics (16) -->
+    <string name="card_synth_00">Automaton</string>
+    <string name="card_synth_01">Centurion</string>
+    <string name="card_synth_02">Guardian</string>
+    <string name="card_synth_03">Praetorian</string>
+    <string name="card_synth_04">Repair Bot</string>
+    <string name="card_synth_05">Technician</string>
+    <string name="card_synth_06">Interceptor</string>
+    <string name="card_synth_07">Fighter</string>
+    <string name="card_synth_08">Jammer</string>
+    <string name="card_synth_09">Blocker</string>
+    <string name="card_synth_10">Capacitor</string>
+    <string name="card_synth_11">Accumulator</string>
+    <string name="card_synth_12">Destroyer</string>
+    <string name="card_synth_13">Devastator</string>
+    <string name="card_synth_14">Emitter</string>
+    <string name="card_synth_15">Disintegrator</string>
+
+    <!-- Arachnids (16) -->
+    <string name="card_arach_00">Stalker</string>
+    <string name="card_arach_01">Webber</string>
+    <string name="card_arach_02">Spitter</string>
+    <string name="card_arach_03">Acid Spitter</string>
+    <string name="card_arach_04">Cocooner</string>
+    <string name="card_arach_05">Spinner</string>
+    <string name="card_arach_06">Weaver</string>
+    <string name="card_arach_07">Netweaver</string>
+    <string name="card_arach_08">Harpooner</string>
+    <string name="card_arach_09">Trapper</string>
+    <string name="card_arach_10">Carapace</string>
+    <string name="card_arach_11">Spineback</string>
+    <string name="card_arach_12">Burrower</string>
+    <string name="card_arach_13">Deepcrawler</string>
+    <string name="card_arach_14">Crusher</string>
+    <string name="card_arach_15">Ripper</string>
+
+    <!-- Crystallids (16) -->
+    <string name="card_cryst_00">Shardling</string>
+    <string name="card_cryst_01">Needler</string>
+    <string name="card_cryst_02">Facet</string>
+    <string name="card_cryst_03">Monolith</string>
+    <string name="card_cryst_04">Beamer</string>
+    <string name="card_cryst_05">Refractor</string>
+    <string name="card_cryst_06">Resonator</string>
+    <string name="card_cryst_07">Harmonizer</string>
+    <string name="card_cryst_08">Mirror</string>
+    <string name="card_cryst_09">Reflector</string>
+    <string name="card_cryst_10">Blader</string>
+    <string name="card_cryst_11">Diamondback</string>
+    <string name="card_cryst_12">Spark</string>
+    <string name="card_cryst_13">Flash</string>
+    <string name="card_cryst_14">Splitter</string>
+    <string name="card_cryst_15">Shatterer</string>
+    <!-- Thermids (16) -->
+    <string name="card_therm_00">Emberling</string>
+    <string name="card_therm_01">Cinder</string>
+    <string name="card_therm_02">Crustback</string>
+    <string name="card_therm_03">Slagback</string>
+    <string name="card_therm_04">Flamer</string>
+    <string name="card_therm_05">Torchbearer</string>
+    <string name="card_therm_06">Heater</string>
+    <string name="card_therm_07">Regulator</string>
+    <string name="card_therm_08">Scorcher</string>
+    <string name="card_therm_09">Incinerator</string>
+    <string name="card_therm_10">Sparkthrower</string>
+    <string name="card_therm_11">Volcanist</string>
+    <string name="card_therm_12">Runner</string>
+    <string name="card_therm_13">Flare</string>
+    <string name="card_therm_14">Smelter</string>
+    <string name="card_therm_15">Furnace</string>
+
+    <!-- Amphibians (16) -->
+    <string name="card_amph_00">Spearman</string>
+    <string name="card_amph_01">Pikesman</string>
+    <string name="card_amph_02">Shieldbearer</string>
+    <string name="card_amph_03">Armorgill</string>
+    <string name="card_amph_04">Spitfrog</string>
+    <string name="card_amph_05">Venomspitter</string>
+    <string name="card_amph_06">Healer</string>
+    <string name="card_amph_07">Restorer</string>
+    <string name="card_amph_08">Leaper</string>
+    <string name="card_amph_09">Bounder</string>
+    <string name="card_amph_10">Ambusher</string>
+    <string name="card_amph_11">Strangler</string>
+    <string name="card_amph_12">Siltthrower</string>
+    <string name="card_amph_13">Bogger</string>
+    <string name="card_amph_14">Marshwalker</string>
+    <string name="card_amph_15">Quagmire</string>
+
+    <!-- Mycelids (16) -->
+    <string name="card_mycel_00">Sprout</string>
+    <string name="card_mycel_01">Rootling</string>
+    <string name="card_mycel_02">Polypore</string>
+    <string name="card_mycel_03">Bolete</string>
+    <string name="card_mycel_04">Sporeling</string>
+    <string name="card_mycel_05">Disperser</string>
+    <string name="card_mycel_06">Feeder</string>
+    <string name="card_mycel_07">Nourisher</string>
+    <string name="card_mycel_08">Braider</string>
+    <string name="card_mycel_09">Thicket</string>
+    <string name="card_mycel_10">Puffball</string>
+    <string name="card_mycel_11">Detonator</string>
+    <string name="card_mycel_12">Creeper</string>
+    <string name="card_mycel_13">Underroot</string>
+    <string name="card_mycel_14">Myconid</string>
+    <string name="card_mycel_15">Fungal Colossus</string>
+
+    <!-- Symbionts (16) -->
+    <string name="card_symb_00">Linker</string>
+    <string name="card_symb_01">Unifier</string>
+    <string name="card_symb_02">Shrouder</string>
+    <string name="card_symb_03">Guardian Host</string>
+    <string name="card_symb_04">Stinger</string>
+    <string name="card_symb_05">Needler Host</string>
+    <string name="card_symb_06">Donor</string>
+    <string name="card_symb_07">Lifegiver</string>
+    <string name="card_symb_08">Accumulator Host</string>
+    <string name="card_symb_09">Conductor</string>
+    <string name="card_symb_10">Clasper</string>
+    <string name="card_symb_11">Fuser</string>
+    <string name="card_symb_12">Companion</string>
+    <string name="card_symb_13">Symbiote</string>
+    <string name="card_symb_14">Conclave</string>
+    <string name="card_symb_15">Commonwealth</string>
+
+    <!-- Neutrals (23) -->
+    <string name="card_neut_00">Treant</string>
+    <string name="card_neut_01">Scarecrow</string>
+    <string name="card_neut_02">Iron Golem</string>
+    <string name="card_neut_03">Cyclops</string>
+    <string name="card_neut_04">Gargoyle</string>
+    <string name="card_neut_05">Storm Elemental</string>
+    <string name="card_neut_06">Medusa</string>
+    <string name="card_neut_07">Troll</string>
+    <string name="card_neut_08">Gremlin</string>
+    <string name="card_neut_09">Salamander</string>
+    <string name="card_neut_10">Manticore</string>
+    <string name="card_neut_11">Dragon</string>
+    <string name="card_neut_12">Animated Armor</string>
+    <string name="card_neut_13">Poltergeist</string>
+    <string name="card_neut_14">Weapon Spirit</string>
+    <string name="card_neut_15">Rattle Skeleton</string>
+    <string name="card_neut_16">Devourer</string>
+    <string name="card_neut_17">Basilisk</string>
+    <string name="card_neut_18">Griffin</string>
+    <string name="card_neut_19">Sphinx</string>
+    <string name="card_neut_20">Djinn</string>
+    <string name="card_neut_21">Behemoth</string>
+    <string name="card_neut_22">Kraken</string>
+
+    <!-- UI -->
+    <string name="app_title">HULLHAVEN: SKIRMISH</string>
+    <string name="menu_subtitle">Select number of players (2–5)</string>
+    <string name="menu_players_count">%1$d Players</string>
+    <string name="menu_start">START SKIRMISH</string>
+    <string name="hud_round">Round %1$d</string>
+    <string name="hud_deck">Deck: %1$d</string>
+    <string name="hud_trump">Trump</string>
+    <string name="hud_credits">Credits: %1$d</string>
+    <string name="player_you">You</string>
+    <string name="player_bot">Bot %1$d</string>
+    <string name="role_attacker">ATK</string>
+    <string name="role_defender">DEF</string>
+    <string name="phase_attack_you">Your attack: play 1 card</string>
+    <string name="phase_defense_you">Defend or take cards</string>
+    <string name="phase_throw_you">Throw in matching faction or pass</string>
+    <string name="phase_bot_turn">%1$s is thinking...</string>
+    <string name="btn_take">Take Cards</string>
+    <string name="btn_pass">Done / Pass</string>
+    <string name="btn_menu">Menu</string>
+    <string name="round_over_title">Round Over</string>
+    <string name="round_over_empty">Victory! %1$s emptied their hand first.</string>
+    <string name="round_over_overload">Overload (14+ cards)! %1$s lost the round.</string>
+    <string name="round_earned">+%1$d Cr (Total: %2$d)</string>
+    <string name="btn_next_round">Next Round</string>
+
+    <!-- Bot Personas -->
+    <string name="bot_name_1">Vex (Tactician)</string>
+    <string name="bot_name_2">Kyra (Trapper)</string>
+    <string name="bot_name_3">Grom (Berserker)</string>
+    <string name="bot_name_4">Nyx (Trickster)</string>
+    <string name="bot_short_1">Vex</string>
+    <string name="bot_short_2">Kyra</string>
+    <string name="bot_short_3">Grom</string>
+    <string name="bot_short_4">Nyx</string>
+
+    <string name="settings_title">Settings &amp; Info</string>
+    <string name="settings_language">Language: English</string>
+    <string name="settings_collection">Fighters Collection (151)</string>
+    <string name="btn_close">Close</string>
+    <string name="btn_got_it">Got it, Start Battle!</string>
+
+    <string name="quick_rules_title">How to Play (30 sec)</string>
+    <string name="quick_rule_1">• Goal: Be first to empty your hand (0 cards) or overload a rival to 14+ cards.</string>
+    <string name="quick_rule_2">• Defense: Beat with the same faction (higher Power), a Neutral (higher Power), or any Trump. Trumps are beaten only by higher Trumps.</string>
+    <string name="quick_rule_3">• Throw-in: Clockwise up to 5 attacking cards per bout — matching any faction already on the table.</string>
+    <string name="quick_rule_4">• Draw: After each bout, players draw up to 7 cards starting from the attacker.</string>
+    <string name="quick_rule_5">• Credits: 1 Power = 1 Credit. Overload loser gets 0 (others score their hand). 0-card winner scores all rivals' remaining hands.</string>
+
+     <string name="collection_title">Fighters Collection</string>
+    <string name="collection_all">All (151)</string>
+    <string name="card_tier_base">Base Fighter</string>
+    <string name="card_tier_upgraded">Upgraded Fighter</string>
+    <string name="card_tier_epic">Epic Creature</string>
+    <string name="card_power_label">Power: %1$d</string>
+
+    <string name="match_over_title">Match Finished!</string>
+    <string name="match_winner_you">Victory! +1 Trophy 🏆</string>
+    <string name="match_winner_bot">Winner: %1$s</string>
+    <string name="btn_new_match">New Match</string>
+
+    <string name="settings_full_rules">Full Rules (V1.3)</string>
+    <string name="full_rules_title">Hullhaven: Skirmish — Full Rules (V1.3)</string>
+    <string name="full_rules_body">1. DECK &amp; TRUMP\n• Total deck: 151 cards (8 factions × 16 + 23 Neutrals).\n• Round deck size = Players × 21 cards (42 to 105). Each player gets 7 cards.\n• Trump is the faction of the bottom card in the unused deck (Neutrals are skipped).\n\n2. BOUT PHASES\n• Attack: Play 1 card.\n• Defense: Beat with a card of the same faction + strictly higher Power, a Neutral + strictly higher Power, or any Trump.\n• Exception: A Trump can only be beaten by a Trump of strictly higher Power. Neutrals are never Trumps.\n• Throw-in: Starting from the attacker and continuing clockwise, players may add cards matching any faction currently on the table (max 5 attacking cards total).\n• Taking cards: If the defender takes the table, throw-ins stop immediately.\n\n3. DRAW &amp; ROUND END\n• Overload (14+ cards): Checked immediately after an action. The overloaded player gets 0 Credits; everyone else scores the sum of Power in their hand.\n• Draw: Players draw up to 7 cards in turn order starting with the first attacker.\n• Empty hand (0 cards): Checked after drawing. The first player with 0 cards wins and scores the total Power of all cards remaining in rivals' hands (others get 0).\n\n4. MATCH VICTORY\n• Match goal: Be the first to reach 5,000 Credits across consecutive rounds.\n• Winner &amp; Tie-breaker: If multiple players reach 5,000+ Credits in the same round, the player with the highest total wins. On an exact tie, an extra tie-breaker round is played.\n• Reward: The match winner earns +1 Trophy 🏆.</string>
+
+    <string name="settings_sound_on">Sound: ON</string>
+    <string name="settings_sound_off">Sound: OFF</string>
+    <string name="settings_music_on">Music: ON</string>
+    <string name="settings_music_off">Music: OFF</string>
+    <string name="btn_exit_app">Exit</string>
+
+    <string name="tour_step_1_title">Deck &amp; Trump Faction</string>
+    <string name="tour_step_1_body">Top-left shows the round number, cards left in the deck, and the Trump faction (beats any non-trump card).</string>
+    <string name="tour_step_2_title">Hand Limit &amp; Credits</string>
+    <string name="tour_step_2_body">Keep your hand under 14 cards — reaching 14 causes Overload and loses the round. First to 5,000 Cr wins the match!</string>
+    <string name="tour_step_3_title">Battlefield</string>
+    <string name="tour_step_3_body">Attack and defense cards are played here. When needed, the Take or Pass button appears right below the table.</string>
+    <string name="tour_step_4_title">Your Hand</string>
+    <string name="tour_step_4_body">Cards with a green border can be played now. Top-left icon shows the faction; top-right number is Power.</string>
+    <string name="tour_skip">Skip</string>
+    <string name="tour_next">Next (%1$d/4)</string>
+    <string name="tour_done">Got it!</string>
+    <string name="settings_hud_tour">Screen Guide (HUD)</string>
+
+</resources>
