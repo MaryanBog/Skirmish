@@ -364,4 +364,26 @@
     <string name="pk_rule_4">4. Showdown: Make the strongest 5-card poker hand using any combination of your 2 cards and the 5 board cards.</string>
     <string name="pk_rule_5">5. Hand Ranks (low to high): High Card, Pair, Two Pair, Three of a Kind, Straight, Flush, Full House, Four of a Kind, Straight Flush.</string>
 
+    <string name="hub_game_bridge_title">BRIDGE 101</string>
+    <string name="hub_game_bridge_desc">Shedding Card Game • Keep under 101 pts for a Trophy</string>
+    <string name="br_draw">DRAW</string>
+    <string name="br_pass">PASS</string>
+    <string name="br_choose_suit">Choose suit:</string>
+    <string name="br_your_turn">Your turn — Match suit or rank</string>
+    <string name="br_bot_turn">%1$s is thinking...</string>
+    <string name="br_penalty_notice">Penalty +%1$d cards!</string>
+    <string name="br_skip_notice">Turn skipped!</string>
+    <string name="br_round_win">ROUND WON! Rivals take penalty points</string>
+    <string name="br_round_lose">%1$s emptied hand! You got +%2$d pts</string>
+    <string name="br_next_round">NEXT ROUND</string>
+    <string name="br_match_win">VICTORY! Rivals reached 101 pts 🏆</string>
+    <string name="br_match_lose">DEFEAT! You reached %1$d pts (101+)</string>
+    <string name="br_new_match">NEW MATCH</string>
+    <string name="br_rules_title">Quick Rules — Bridge 101</string>
+    <string name="br_rule_1">1. Goal: Empty your hand first in each round. Rivals gain penalty points for remaining cards. Last player under 101 points wins +1 Trophy 🏆!</string>
+    <string name="br_rule_2">2. Matching: Play a card matching the top discard's suit or rank (or any Queen). You can stack multiple cards of the same rank.</string>
+    <string name="br_rule_3">3. Action Cards: 6 = next draws 1 &amp; skips; 7 = next draws 2 &amp; skips; Ace = next skips turn; King of Spades = next draws 4 &amp; skips.</string>
+    <string name="br_rule_4">4. Queens (Wild): Play a Queen on anything to choose the next suit. Finishing a round with a Queen adds +20/+40 bonus penalty to rivals!</string>
+    <string name="br_rule_5">5. Card Points: Ace = 11, King = 4, Queen = 3, Jack = 2, 6–10 = face value. Reaching exactly 101 resets your score to 0!</string>
+
 </resources>

@@ -21,6 +21,7 @@ fun SettingsMenuDialog(
     isDurak: Boolean = false,
     isBlackjack: Boolean = false,
     isPoker: Boolean = false,
+    isBridge: Boolean = false,
     use52Cards: Boolean = true,
     inGame: Boolean,
     canBackToHub: Boolean = false,
@@ -58,6 +59,7 @@ fun SettingsMenuDialog(
                 // Короткие правила показываем в любой игре (кроме главного стола HUB)
                 if (!isHub) {
                     val rulesTitleRes = when {
+                        isBridge -> Res.string.br_rules_title
                         isPoker -> Res.string.pk_rules_title
                         isBlackjack -> Res.string.bj_rules_title
                         isDurak -> Res.string.durak_rules_title
@@ -79,7 +81,7 @@ fun SettingsMenuDialog(
                     }
 
                     // Полные правила — только в меню Skirmish
-                    if (!isDurak && !isBlackjack && !isPoker && !inGame) {
+                    if (!isDurak && !isBlackjack && !isPoker && !isBridge && !inGame) {
                         OutlinedButton(
                             onClick = { onDismiss(); onOpenFullRules() },
                             modifier = Modifier.fillMaxWidth().height(38.dp),
@@ -91,9 +93,14 @@ fun SettingsMenuDialog(
                         }
                     }
 
-                    // Коллекция — в меню Skirmish, в меню Дурака, в Блэкджеке и в Покере
-                    if (!inGame || isBlackjack || isPoker) {
+                    // Коллекция — во всех играх (36 или 52 карты для классики, 151 для Skirmish)
+                    if (!inGame || isBlackjack || isPoker || isBridge) {
                         val collectionLabel = when {
+                            isBridge -> {
+                                val title = stringResource(Res.string.hub_game_bridge_title)
+                                val deckText = stringResource(Res.string.durak_deck_36)
+                                "$title ($deckText)"
+                            }
                             isPoker -> {
                                 val title = stringResource(Res.string.hub_game_poker_title)
                                 val deckText = stringResource(Res.string.durak_deck_52)
@@ -175,7 +182,7 @@ fun SettingsMenuDialog(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    val isDirectMatch = isBlackjack || isPoker
+                    val isDirectMatch = isBlackjack || isPoker || isBridge
                     OutlinedButton(
                         onClick = {
                             onDismiss()

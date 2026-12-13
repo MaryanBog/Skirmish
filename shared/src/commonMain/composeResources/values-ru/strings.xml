@@ -365,4 +365,26 @@
     <string name="pk_rule_4">4. Вскрытие: Соберите лучшую комбинацию из 5 карт, используя любые из своих 2 карт и 5 карт на столе.</string>
     <string name="pk_rule_5">5. Комбинации (по старшинству): Старшая карта, Пара, Две пары, Сет, Стрит, Флеш, Фулл-хаус, Каре, Стрит-флеш.</string>
 
+    <string name="hub_game_bridge_title">БРИДЖ (101)</string>
+    <string name="hub_game_bridge_desc">Сбрось карты первым • Не набери 101 очко за Трофей</string>
+    <string name="br_draw">ВЗЯТЬ</string>
+    <string name="br_pass">ПАС</string>
+    <string name="br_choose_suit">Закажите масть:</string>
+    <string name="br_your_turn">Ваш ход — в масть или номинал</string>
+    <string name="br_bot_turn">Ход соперника (%1$s)...</string>
+    <string name="br_penalty_notice">Штраф +%1$d карт!</string>
+    <string name="br_skip_notice">Пропуск хода!</string>
+    <string name="br_round_win">РАУНД ЗА ВАМИ! Соперники получают очки</string>
+    <string name="br_round_lose">%1$s сбросил карты! Вам +%2$d очков</string>
+    <string name="br_next_round">СЛЕДУЮЩИЙ РАУНД</string>
+    <string name="br_match_win">ПОБЕДА В МАТЧЕ! Соперники набрали 101+ 🏆</string>
+    <string name="br_match_lose">ПОРАЖЕНИЕ! Вы набрали %1$d очков (101+)</string>
+    <string name="br_new_match">НОВАЯ ИГРА</string>
+    <string name="br_rules_title">Быстрые правила — Бридж (101)</string>
+    <string name="br_rule_1">1. Цель: Первым сбросить карты с руки. Остальным начисляются очки за оставшиеся карты. Выбейте соперников за 101 очко, чтобы получить +1 Трофей 🏆!</string>
+    <string name="br_rule_2">2. Ход: Кладите карту в масть или достоинство верхней карты сброса (или любую Даму). Можно сбрасывать несколько карт одного номинала подряд.</string>
+    <string name="br_rule_3">3. Спецкарты: 6 — следующий берёт 1 и пропускает; 7 — берёт 2 и пропускает; Туз — пропуск хода; Король Пик — берёт 4 и пропускает.</string>
+    <string name="br_rule_4">4. Дамы (заказ масти): Даму можно класть на любую карту и выбрать новую масть. Закончить раунд Дамой — соперникам +20/+40 штрафных очков!</string>
+    <string name="br_rule_5">5. Очки карт: Туз — 11, Король — 4, Дама — 3, Валет — 2, 6–10 — по номиналу. Ровно 101 очко сгорает до 0!</string>
+
 </resources>

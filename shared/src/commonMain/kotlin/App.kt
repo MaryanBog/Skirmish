@@ -11,19 +11,18 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
-import common.ui.BlackjackQuickRulesDialog
-import common.ui.DurakQuickRulesDialog
-import common.ui.FullRulesDialog
+import common.ui.AppCollectionRouter
+import common.ui.AppDialogsHost
+import common.ui.AppScreen
 import common.ui.GameHubScreen
 import common.ui.HubGameType
-import common.ui.PokerQuickRulesDialog
-import common.ui.QuickRulesDialog
-import common.ui.SettingsMenuDialog
 import games.blackjack.engine.BlackjackEngine
 import games.blackjack.model.BlackjackPhase
 import games.blackjack.ui.BlackjackTableScreen
+import games.bridge.engine.BridgeEngine
+import games.bridge.model.BridgePhase
+import games.bridge.ui.BridgeTableScreen
 import games.durak.engine.DurakEngine
-import games.durak.ui.DurakCollectionScreen
 import games.durak.ui.DurakMenuScreen
 import games.durak.ui.DurakTableScreen
 import games.poker.engine.PokerEngine
@@ -32,26 +31,16 @@ import games.poker.ui.PokerTableScreen
 import games.skirmish.engine.SkirmishBot
 import games.skirmish.engine.SkirmishEngine
 import games.skirmish.model.TurnPhase
-import games.skirmish.ui.CollectionScreen
 import games.skirmish.ui.GameTableScreen
 import games.skirmish.ui.HudTourOverlay
 import games.skirmish.ui.MainMenuScreen
 import games.skirmish.ui.RoundOverDialog
+import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.delay
 import model.DurakPhase
 import theme.AppColors
 import theme.AppStyles
 import theme.AppTypography
-
-private enum class AppScreen {
-    HUB,
-    SKIRMISH_MENU,
-    SKIRMISH_GAME,
-    DURAK_MENU,
-    DURAK_GAME,
-    BLACKJACK_GAME,
-    POKER_GAME
-}
 
 @Composable
 fun App(
@@ -70,6 +59,7 @@ fun App(
     val durakEngine = remember { DurakEngine() }
     val blackjackEngine = remember { BlackjackEngine() }
     val pokerEngine = remember { PokerEngine() }
+    val bridgeEngine = remember { BridgeEngine() }
 
     val currentScreen = rememberSaveable { mutableStateOf(AppScreen.HUB) }
     val selectedPlayers = rememberSaveable { mutableStateOf(2) }
@@ -80,10 +70,13 @@ fun App(
     val durakAwarded = rememberSaveable { mutableStateOf(false) }
     val blackjackAwarded = rememberSaveable { mutableStateOf(false) }
     val pokerAwarded = rememberSaveable { mutableStateOf(false) }
+    val bridgeAwarded = rememberSaveable { mutableStateOf(false) }
+
     val seenQuickRules = rememberSaveable { mutableStateOf(false) }
     val seenDurakRules = rememberSaveable { mutableStateOf(false) }
     val seenBlackjackRules = rememberSaveable { mutableStateOf(false) }
     val seenPokerRules = rememberSaveable { mutableStateOf(false) }
+    val seenBridgeRules = rememberSaveable { mutableStateOf(false) }
 
     val showMenu = rememberSaveable { mutableStateOf(false) }
     val showQuickRules = rememberSaveable { mutableStateOf(false) }
@@ -95,20 +88,11 @@ fun App(
     val durakState = durakEngine.state
     val blackjackState = blackjackEngine.state
     val pokerState = pokerEngine.state
+    val bridgeState = bridgeEngine.state
 
-    val isHub = currentScreen.value == AppScreen.HUB
-    val isSkirmishMatch = currentScreen.value == AppScreen.SKIRMISH_GAME
-    val isDurakMatch = currentScreen.value == AppScreen.DURAK_GAME
-    val isBlackjackMatch = currentScreen.value == AppScreen.BLACKJACK_GAME
-    val isPokerMatch = currentScreen.value == AppScreen.POKER_GAME
-    val isDurakContext = currentScreen.value == AppScreen.DURAK_MENU || isDurakMatch
-    val inAnyMatch = isSkirmishMatch || isDurakMatch || isBlackjackMatch || isPokerMatch
-    val canBackToHub = currentScreen.value == AppScreen.SKIRMISH_MENU ||
-            currentScreen.value == AppScreen.DURAK_MENU ||
-            isBlackjackMatch ||
-            isPokerMatch
     val anyDialogOpen = showMenu.value || showQuickRules.value || showFullRules.value || showCollection.value || showHudTour.value
 
+    // Начисление трофеев за победу в каждом из 5 режимов
     LaunchedEffect(state.phase, state.matchWinnerIndex, state.roundNumber) {
         if (state.phase == TurnPhase.ROUND_OVER && state.matchWinnerIndex == 0) {
             val total = state.players.firstOrNull { it.isHuman }?.totalCredits ?: 0
@@ -121,12 +105,7 @@ fun App(
     }
 
     LaunchedEffect(durakState.phase, durakState.firstOutIndex, durakState.loserIndex) {
-        if (
-            durakState.phase == DurakPhase.GAME_OVER &&
-            durakState.firstOutIndex == 0 &&
-            durakState.loserIndex != null &&
-            !durakAwarded.value
-        ) {
+        if (durakState.phase == DurakPhase.GAME_OVER && durakState.firstOutIndex == 0 && durakState.loserIndex != null && !durakAwarded.value) {
             durakAwarded.value = true
             onTrophyEarned()
         } else if (durakState.phase != DurakPhase.GAME_OVER) {
@@ -152,39 +131,41 @@ fun App(
         }
     }
 
-    LaunchedEffect(isSkirmishMatch, state.activePlayerIndex, state.phase, state.table.size, state.roundNumber, anyDialogOpen) {
-        if (!isSkirmishMatch || anyDialogOpen) return@LaunchedEffect
+    LaunchedEffect(bridgeState.phase) {
+        if (bridgeState.phase == BridgePhase.MATCH_WIN && !bridgeAwarded.value) {
+            bridgeAwarded.value = true
+            onTrophyEarned()
+        } else if (bridgeState.phase != BridgePhase.MATCH_WIN) {
+            bridgeAwarded.value = false
+        }
+    }
+
+    // Игровые циклы ботов и дилера
+    LaunchedEffect(currentScreen.value, state.activePlayerIndex, state.phase, state.table.size, state.roundNumber, anyDialogOpen) {
+        if (currentScreen.value != AppScreen.SKIRMISH_GAME || anyDialogOpen) return@LaunchedEffect
         if (state.phase == TurnPhase.BOUT_CLEANUP) {
-            delay(1400)
+            delay(1400.milliseconds)
             skirmishEngine.completeBoutCleanup()
         } else if (!state.isHumanTurn && state.phase != TurnPhase.ROUND_OVER) {
-            delay(950)
+            delay(950.milliseconds)
             SkirmishBot.chooseCardOrPass(skirmishEngine)
         }
     }
 
-    LaunchedEffect(
-        isDurakMatch,
-        durakState.phase,
-        durakState.activePlayerIndex,
-        durakState.table.size,
-        durakState.passedThrowers.size,
-        anyDialogOpen
-    ) {
-        if (!isDurakMatch || anyDialogOpen) return@LaunchedEffect
+    LaunchedEffect(currentScreen.value, durakState.phase, durakState.activePlayerIndex, durakState.table.size, durakState.passedThrowers.size, anyDialogOpen) {
+        if (currentScreen.value != AppScreen.DURAK_GAME || anyDialogOpen) return@LaunchedEffect
         if (durakState.phase == DurakPhase.BOUT_CLEANUP) {
-            delay(1100)
+            delay(1100.milliseconds)
             durakEngine.completeBoutCleanup()
         } else if (!durakState.isHumanTurn && durakState.phase != DurakPhase.GAME_OVER) {
-            delay(800)
+            delay(800.milliseconds)
             durakEngine.performBotStep()
         }
     }
 
-    LaunchedEffect(isBlackjackMatch, blackjackState.phase, blackjackState.dealerHand.size, anyDialogOpen) {
-        if (!isBlackjackMatch || anyDialogOpen) return@LaunchedEffect
-        if (blackjackState.phase == BlackjackPhase.DEALER_TURN) {
-            delay(700)
+    LaunchedEffect(currentScreen.value, blackjackState.phase, blackjackState.dealerHand.size, anyDialogOpen) {
+        if (currentScreen.value == AppScreen.BLACKJACK_GAME && !anyDialogOpen && blackjackState.phase == BlackjackPhase.DEALER_TURN) {
+            delay(700.milliseconds)
             blackjackEngine.performDealerStep()
         }
     }
@@ -202,23 +183,11 @@ fun App(
             color = AppColors.Background
         ) {
             if (showCollection.value) {
-                when {
-                    isBlackjackMatch || isPokerMatch -> {
-                        DurakCollectionScreen(
-                            use52Cards = true,
-                            onBack = { showCollection.value = false }
-                        )
-                    }
-                    isDurakContext -> {
-                        DurakCollectionScreen(
-                            use52Cards = durakUse52Cards.value,
-                            onBack = { showCollection.value = false }
-                        )
-                    }
-                    else -> {
-                        CollectionScreen(onBack = { showCollection.value = false })
-                    }
-                }
+                AppCollectionRouter(
+                    currentScreen = currentScreen.value,
+                    durakUse52Cards = durakUse52Cards.value,
+                    onClose = { showCollection.value = false }
+                )
             } else {
                 when (currentScreen.value) {
                     AppScreen.HUB -> {
@@ -230,9 +199,7 @@ fun App(
                                     HubGameType.SKIRMISH -> currentScreen.value = AppScreen.SKIRMISH_MENU
                                     HubGameType.DURAK -> currentScreen.value = AppScreen.DURAK_MENU
                                     HubGameType.BLACKJACK -> {
-                                        if (blackjackState.phase == BlackjackPhase.SESSION_WIN ||
-                                            blackjackState.phase == BlackjackPhase.SESSION_LOSE
-                                        ) {
+                                        if (blackjackState.phase == BlackjackPhase.SESSION_WIN || blackjackState.phase == BlackjackPhase.SESSION_LOSE) {
                                             blackjackEngine.startNewSession()
                                         }
                                         currentScreen.value = AppScreen.BLACKJACK_GAME
@@ -242,14 +209,22 @@ fun App(
                                         }
                                     }
                                     HubGameType.POKER -> {
-                                        if (pokerState.street == PokerStreet.SESSION_WIN ||
-                                            pokerState.street == PokerStreet.SESSION_LOSE
-                                        ) {
+                                        if (pokerState.street == PokerStreet.SESSION_WIN || pokerState.street == PokerStreet.SESSION_LOSE) {
                                             pokerEngine.startNewTournament()
                                         }
                                         currentScreen.value = AppScreen.POKER_GAME
                                         if (!seenPokerRules.value) {
                                             seenPokerRules.value = true
+                                            showQuickRules.value = true
+                                        }
+                                    }
+                                    HubGameType.BRIDGE -> {
+                                        if (bridgeState.phase == BridgePhase.MATCH_WIN || bridgeState.phase == BridgePhase.MATCH_LOSE) {
+                                            bridgeEngine.startNewMatch()
+                                        }
+                                        currentScreen.value = AppScreen.BRIDGE_GAME
+                                        if (!seenBridgeRules.value) {
+                                            seenBridgeRules.value = true
                                             showQuickRules.value = true
                                         }
                                     }
@@ -351,51 +326,43 @@ fun App(
                             onOpenMenu = { showMenu.value = true }
                         )
                     }
+
+                    AppScreen.BRIDGE_GAME -> {
+                        BridgeTableScreen(
+                            engine = bridgeEngine,
+                            onOpenMenu = { showMenu.value = true }
+                        )
+                    }
                 }
             }
 
-            if (showMenu.value) {
-                SettingsMenuDialog(
-                    isHub = isHub,
-                    isDurak = isDurakContext,
-                    isBlackjack = isBlackjackMatch,
-                    isPoker = isPokerMatch,
-                    use52Cards = durakUse52Cards.value,
-                    inGame = inAnyMatch,
-                    canBackToHub = canBackToHub,
-                    soundEnabled = soundEnabled,
-                    musicEnabled = musicEnabled,
-                    onDismiss = { showMenu.value = false },
-                    onOpenQuickRules = { showQuickRules.value = true },
-                    onOpenFullRules = { showFullRules.value = true },
-                    onOpenCollection = { showCollection.value = true },
-                    onToggleSound = onToggleSound,
-                    onToggleMusic = onToggleMusic,
-                    onToggleLanguage = onToggleLanguage,
-                    onExitMatch = {
-                        currentScreen.value = when {
-                            isSkirmishMatch -> AppScreen.SKIRMISH_MENU
-                            isDurakMatch -> AppScreen.DURAK_MENU
-                            else -> AppScreen.HUB
-                        }
-                    },
-                    onBackToHub = { currentScreen.value = AppScreen.HUB },
-                    onExitApp = onExitApp
-                )
-            }
-
-            if (showQuickRules.value) {
-                when {
-                    isPokerMatch -> PokerQuickRulesDialog(onDismiss = { showQuickRules.value = false })
-                    isBlackjackMatch -> BlackjackQuickRulesDialog(onDismiss = { showQuickRules.value = false })
-                    isDurakContext -> DurakQuickRulesDialog(onDismiss = { showQuickRules.value = false })
-                    else -> QuickRulesDialog(onDismiss = { showQuickRules.value = false })
-                }
-            }
-
-            if (showFullRules.value) {
-                FullRulesDialog(onDismiss = { showFullRules.value = false })
-            }
+            AppDialogsHost(
+                currentScreen = currentScreen.value,
+                durakUse52Cards = durakUse52Cards.value,
+                showMenu = showMenu.value,
+                showQuickRules = showQuickRules.value,
+                showFullRules = showFullRules.value,
+                soundEnabled = soundEnabled,
+                musicEnabled = musicEnabled,
+                onDismissMenu = { showMenu.value = false },
+                onOpenQuickRules = { showQuickRules.value = true },
+                onOpenFullRules = { showFullRules.value = true },
+                onOpenCollection = { showCollection.value = true },
+                onDismissQuickRules = { showQuickRules.value = false },
+                onDismissFullRules = { showFullRules.value = false },
+                onToggleSound = onToggleSound,
+                onToggleMusic = onToggleMusic,
+                onToggleLanguage = onToggleLanguage,
+                onExitMatch = {
+                    currentScreen.value = when (currentScreen.value) {
+                        AppScreen.SKIRMISH_GAME -> AppScreen.SKIRMISH_MENU
+                        AppScreen.DURAK_GAME -> AppScreen.DURAK_MENU
+                        else -> AppScreen.HUB
+                    }
+                },
+                onBackToHub = { currentScreen.value = AppScreen.HUB },
+                onExitApp = onExitApp
+            )
         }
     }
 }

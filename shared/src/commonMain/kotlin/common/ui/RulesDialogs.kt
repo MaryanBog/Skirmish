@@ -224,3 +224,45 @@ fun PokerQuickRulesDialog(onDismiss: () -> Unit) {
         }
     }
 }
+
+@Composable
+fun BridgeQuickRulesDialog(onDismiss: () -> Unit) {
+    Dialog(onDismissRequest = onDismiss) {
+        Surface(
+            shape = AppStyles.DialogShape,
+            color = AppColors.SurfaceDark,
+            border = AppStyles.SubtleBorder
+        ) {
+            Column(
+                modifier = Modifier.padding(18.dp).fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Text(
+                    text = stringResource(Res.string.br_rules_title),
+                    color = AppColors.AccentBright,
+                    style = AppTypography.DialogTitle
+                )
+
+                Column(
+                    modifier = Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text(text = stringResource(Res.string.br_rule_1), color = Color.White, style = AppTypography.BodyText)
+                    Text(text = stringResource(Res.string.br_rule_2), color = AppColors.TextPrimary, style = AppTypography.BodyText)
+                    Text(text = stringResource(Res.string.br_rule_3), color = AppColors.TextPrimary, style = AppTypography.BodyText)
+                    Text(text = stringResource(Res.string.br_rule_4), color = AppColors.TextPrimary, style = AppTypography.BodyText)
+                    Text(text = stringResource(Res.string.br_rule_5), color = AppColors.AccentSoft, style = AppTypography.BodyText)
+                }
+
+                Button(
+                    onClick = onDismiss,
+                    shape = AppStyles.ButtonShape,
+                    colors = AppStyles.primaryButtonColors(),
+                    modifier = Modifier.align(Alignment.End)
+                ) {
+                    Text(text = stringResource(Res.string.btn_got_it), style = AppTypography.PrimaryButtonText)
+                }
+            }
+        }
+    }
+}

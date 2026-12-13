@@ -6,7 +6,11 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.Card
 import androidx.compose.material.OutlinedButton
 import androidx.compose.material.Text
@@ -33,8 +37,17 @@ enum class HubGameType {
     SKIRMISH,
     DURAK,
     BLACKJACK,
-    POKER
+    POKER,
+    BRIDGE
 }
+
+private data class HubGameCardData(
+    val type: HubGameType,
+    val title: String,
+    val description: String,
+    val previewRes: DrawableResource,
+    val accentColor: Color
+)
 
 @Composable
 fun GameHubScreen(
@@ -42,6 +55,44 @@ fun GameHubScreen(
     onOpenMenu: () -> Unit,
     onSelectGame: (HubGameType) -> Unit
 ) {
+    val games = listOf(
+        HubGameCardData(
+            type = HubGameType.SKIRMISH,
+            title = stringResource(Res.string.hub_game_skirmish_title),
+            description = stringResource(Res.string.hub_game_skirmish_desc),
+            previewRes = Res.drawable.menu_bg,
+            accentColor = AppColors.AccentBright
+        ),
+        HubGameCardData(
+            type = HubGameType.DURAK,
+            title = stringResource(Res.string.hub_game_durak_title),
+            description = stringResource(Res.string.hub_game_durak_desc),
+            previewRes = Res.drawable.king_trump,
+            accentColor = AppColors.AccentGold
+        ),
+        HubGameCardData(
+            type = HubGameType.BLACKJACK,
+            title = stringResource(Res.string.hub_game_blackjack_title),
+            description = stringResource(Res.string.hub_game_blackjack_desc),
+            previewRes = Res.drawable.ace_spades,
+            accentColor = AppColors.AccentGreen
+        ),
+        HubGameCardData(
+            type = HubGameType.POKER,
+            title = stringResource(Res.string.hub_game_poker_title),
+            description = stringResource(Res.string.hub_game_poker_desc),
+            previewRes = Res.drawable.queen_melania,
+            accentColor = AppColors.AccentTrump
+        ),
+        HubGameCardData(
+            type = HubGameType.BRIDGE,
+            title = stringResource(Res.string.hub_game_bridge_title),
+            description = stringResource(Res.string.hub_game_bridge_desc),
+            previewRes = Res.drawable.queen_clubs,
+            accentColor = Color(0xFF26A69A)
+        )
+    )
+
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val isLandscape = maxWidth > maxHeight
 
@@ -81,9 +132,9 @@ fun GameHubScreen(
                 .fillMaxSize()
                 .padding(
                     top = if (isLandscape) 44.dp else 64.dp,
-                    bottom = 20.dp,
-                    start = 16.dp,
-                    end = 16.dp
+                    bottom = 16.dp,
+                    start = 12.dp,
+                    end = 12.dp
                 ),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
@@ -105,97 +156,51 @@ fun GameHubScreen(
                 textAlign = TextAlign.Center
             )
 
-            Spacer(Modifier.height(if (isLandscape) 18.dp else 24.dp))
+            Spacer(Modifier.height(if (isLandscape) 16.dp else 20.dp))
 
             if (isLandscape) {
-                Row(
+                LazyRow(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    contentPadding = PaddingValues(horizontal = 8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterHorizontally),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    val landscapeCardMod = Modifier.weight(1f).height(225.dp)
-                    GameTableCardItem(
-                        title = stringResource(Res.string.hub_game_skirmish_title),
-                        description = stringResource(Res.string.hub_game_skirmish_desc),
-                        previewRes = Res.drawable.menu_bg,
-                        accentColor = AppColors.AccentBright,
-                        enabled = true,
-                        onClick = { onSelectGame(HubGameType.SKIRMISH) },
-                        modifier = landscapeCardMod
-                    )
-                    GameTableCardItem(
-                        title = stringResource(Res.string.hub_game_durak_title),
-                        description = stringResource(Res.string.hub_game_durak_desc),
-                        previewRes = Res.drawable.king_trump,
-                        accentColor = AppColors.AccentGold,
-                        enabled = true,
-                        onClick = { onSelectGame(HubGameType.DURAK) },
-                        modifier = landscapeCardMod
-                    )
-                    GameTableCardItem(
-                        title = stringResource(Res.string.hub_game_blackjack_title),
-                        description = stringResource(Res.string.hub_game_blackjack_desc),
-                        previewRes = Res.drawable.ace_spades,
-                        accentColor = AppColors.AccentGreen,
-                        enabled = true,
-                        onClick = { onSelectGame(HubGameType.BLACKJACK) },
-                        modifier = landscapeCardMod
-                    )
-                    GameTableCardItem(
-                        title = stringResource(Res.string.hub_game_poker_title),
-                        description = stringResource(Res.string.hub_game_poker_desc),
-                        previewRes = Res.drawable.queen_melania,
-                        accentColor = AppColors.AccentTrump,
-                        enabled = true,
-                        onClick = { onSelectGame(HubGameType.POKER) },
-                        modifier = landscapeCardMod
-                    )
-                }
-            } else {
-                val portraitCardMod = Modifier.width(156.dp).height(215.dp)
-                Column(
-                    verticalArrangement = Arrangement.spacedBy(14.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                    items(games, key = { it.type.name }) { game ->
                         GameTableCardItem(
-                            title = stringResource(Res.string.hub_game_skirmish_title),
-                            description = stringResource(Res.string.hub_game_skirmish_desc),
-                            previewRes = Res.drawable.menu_bg,
-                            accentColor = AppColors.AccentBright,
+                            title = game.title,
+                            description = game.description,
+                            previewRes = game.previewRes,
+                            accentColor = game.accentColor,
                             enabled = true,
-                            onClick = { onSelectGame(HubGameType.SKIRMISH) },
-                            modifier = portraitCardMod
-                        )
-                        GameTableCardItem(
-                            title = stringResource(Res.string.hub_game_durak_title),
-                            description = stringResource(Res.string.hub_game_durak_desc),
-                            previewRes = Res.drawable.king_trump,
-                            accentColor = AppColors.AccentGold,
-                            enabled = true,
-                            onClick = { onSelectGame(HubGameType.DURAK) },
-                            modifier = portraitCardMod
+                            onClick = { onSelectGame(game.type) },
+                            modifier = Modifier.width(172.dp).height(225.dp)
                         )
                     }
-                    Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                        GameTableCardItem(
-                            title = stringResource(Res.string.hub_game_blackjack_title),
-                            description = stringResource(Res.string.hub_game_blackjack_desc),
-                            previewRes = Res.drawable.ace_spades,
-                            accentColor = AppColors.AccentGreen,
-                            enabled = true,
-                            onClick = { onSelectGame(HubGameType.BLACKJACK) },
-                            modifier = portraitCardMod
-                        )
-                        GameTableCardItem(
-                            title = stringResource(Res.string.hub_game_poker_title),
-                            description = stringResource(Res.string.hub_game_poker_desc),
-                            previewRes = Res.drawable.queen_melania,
-                            accentColor = AppColors.AccentTrump,
-                            enabled = true,
-                            onClick = { onSelectGame(HubGameType.POKER) },
-                            modifier = portraitCardMod
-                        )
+                }
+            } else {
+                val portraitCardMod = Modifier.width(156.dp).height(205.dp)
+                Column(
+                    modifier = Modifier.verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    games.chunked(2).forEach { rowGames ->
+                        Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                            rowGames.forEach { game ->
+                                GameTableCardItem(
+                                    title = game.title,
+                                    description = game.description,
+                                    previewRes = game.previewRes,
+                                    accentColor = game.accentColor,
+                                    enabled = true,
+                                    onClick = { onSelectGame(game.type) },
+                                    modifier = portraitCardMod
+                                )
+                            }
+                            if (rowGames.size == 1) {
+                                Spacer(modifier = portraitCardMod)
+                            }
+                        }
                     }
                 }
             }

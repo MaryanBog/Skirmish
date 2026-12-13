@@ -366,4 +366,26 @@
     <string name="pk_rule_4">4. 摊牌：从你的2张底牌和5张公共牌中选出最强5张牌组成最大牌型。</string>
     <string name="pk_rule_5">5. 牌型大小（从低到高）：高牌、一对、两对、三条、顺子、同花、葫芦、四条、同花顺。</string>
 
+    <string name="hub_game_bridge_title">101 纸牌 (BRIDGE)</string>
+    <string name="hub_game_bridge_desc">快速出牌对战 • 保持101分以下赢取奖杯</string>
+    <string name="br_draw">摸牌</string>
+    <string name="br_pass">过牌</string>
+    <string name="br_choose_suit">选择花色：</string>
+    <string name="br_your_turn">你的回合 — 出同花色或同点数</string>
+    <string name="br_bot_turn">%1$s 思考中...</string>
+    <string name="br_penalty_notice">罚摸 +%1$d 张牌！</string>
+    <string name="br_skip_notice">跳过回合！</string>
+    <string name="br_round_win">本局获胜！对手累积罚分</string>
+    <string name="br_round_lose">%1$s 先出完牌！你获得 +%2$d 分</string>
+    <string name="br_next_round">下一局</string>
+    <string name="br_match_win">比赛胜利！对手达到101分 🏆</string>
+    <string name="br_match_lose">比赛失败！你达到了 %1$d 分 (101+)</string>
+    <string name="br_new_match">重新开始</string>
+    <string name="br_rules_title">快速规则 — 101 纸牌 (Bridge)</string>
+    <string name="br_rule_1">1. 目标：每局率先出完手牌，对手根据剩余手牌计罚分。坚持在101分以下淘汰对手即可获得 +1 奖杯 🏆！</string>
+    <string name="br_rule_2">2. 出牌规则：打出与弃牌堆顶牌花色或点数相同的牌（或任意Q）。同点数多张牌可连续打出。</string>
+    <string name="br_rule_3">3. 特殊牌：6 = 下家摸1张并跳过；7 = 下家摸2张并跳过；A = 下家跳过回合；黑桃K = 下家摸4张并跳过。</string>
+    <string name="br_rule_4">4. 皇后 Q（万能牌）：可接任何牌并指定新花色。用 Q 结束本局会给对手额外增加 +20/+40 罚分！</string>
+    <string name="br_rule_5">5. 牌面分值：A=11，K=4，Q=3，J=2，6–10按牌面计分。累计恰好101分将清零为0分！</string>
+
 </resources>
