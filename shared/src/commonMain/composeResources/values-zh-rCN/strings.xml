@@ -388,4 +388,17 @@
     <string name="br_rule_4">4. 皇后 Q（万能牌）：可接任何牌并指定新花色。用 Q 结束本局会给对手额外增加 +20/+40 罚分！</string>
     <string name="br_rule_5">5. 牌面分值：A=11，K=4，Q=3，J=2，6–10按牌面计分。累计恰好101分将清零为0分！</string>
 
+    <string name="hub_game_solitaire_title">纸牌接龙 (SOLITAIRE)</string>
+    <string name="hub_game_solitaire_desc">经典克朗代克接龙 • 集齐52张牌赢取奖杯</string>
+    <string name="sol_moves">步数: %1$d</string>
+    <string name="sol_auto_finish">自动收牌</string>
+    <string name="sol_new_game">重新发牌</string>
+    <string name="sol_win">接龙成功！获得 +1 奖杯 🏆</string>
+    <string name="sol_rules_title">快速规则 — 纸牌接龙 (Solitaire)</string>
+    <string name="sol_rule_1">1. 目标：将全部52张牌按花色从 A 到 K 依次移入上方4个收牌区，即可获得 +1 奖杯 🏆！</string>
+    <string name="sol_rule_2">2. 桌面牌列：按点数递减且红黑花色交替叠放（例如红7放在黑8上）。空列只能放置 K。</string>
+    <string name="sol_rule_3">3. 操作方式：点击任意翻开的牌（或牌叠）选中，再点击目标列或上方收牌区即可移动。</string>
+    <string name="sol_rule_4">4. 摸牌堆：当桌面无牌可移时，点击左上角牌堆翻开新牌。</string>
+    <string name="sol_rule_5">5. 自动收牌：当桌面所有暗牌都翻开后，点击“自动收牌”即可一键完成通关！</string>
+
 </resources>

@@ -18,6 +18,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
@@ -38,7 +39,8 @@ enum class HubGameType {
     DURAK,
     BLACKJACK,
     POKER,
-    BRIDGE
+    BRIDGE,
+    SOLITAIRE
 }
 
 private data class HubGameCardData(
@@ -90,6 +92,13 @@ fun GameHubScreen(
             description = stringResource(Res.string.hub_game_bridge_desc),
             previewRes = Res.drawable.queen_clubs,
             accentColor = Color(0xFF26A69A)
+        ),
+        HubGameCardData(
+            type = HubGameType.SOLITAIRE,
+            title = stringResource(Res.string.hub_game_solitaire_title),
+            description = stringResource(Res.string.hub_game_solitaire_desc),
+            previewRes = Res.drawable.ace_hearts,
+            accentColor = Color(0xFFFF7043)
         )
     )
 
@@ -167,10 +176,7 @@ fun GameHubScreen(
                 ) {
                     items(games, key = { it.type.name }) { game ->
                         GameTableCardItem(
-                            title = game.title,
-                            description = game.description,
-                            previewRes = game.previewRes,
-                            accentColor = game.accentColor,
+                            game = game,
                             enabled = true,
                             onClick = { onSelectGame(game.type) },
                             modifier = Modifier.width(172.dp).height(225.dp)
@@ -188,10 +194,7 @@ fun GameHubScreen(
                         Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                             rowGames.forEach { game ->
                                 GameTableCardItem(
-                                    title = game.title,
-                                    description = game.description,
-                                    previewRes = game.previewRes,
-                                    accentColor = game.accentColor,
+                                    game = game,
                                     enabled = true,
                                     onClick = { onSelectGame(game.type) },
                                     modifier = portraitCardMod
@@ -210,10 +213,7 @@ fun GameHubScreen(
 
 @Composable
 private fun GameTableCardItem(
-    title: String,
-    description: String,
-    previewRes: DrawableResource,
-    accentColor: Color,
+    game: HubGameCardData,
     enabled: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
@@ -223,19 +223,27 @@ private fun GameTableCardItem(
             .alpha(if (enabled) 1f else 0.72f)
             .then(if (enabled) Modifier.clickable { onClick() } else Modifier),
         shape = RoundedCornerShape(14.dp),
-        border = BorderStroke(if (enabled) 2.dp else 1.5.dp, accentColor),
+        border = BorderStroke(if (enabled) 2.dp else 1.5.dp, game.accentColor),
         backgroundColor = AppColors.CardBackground,
         elevation = if (enabled) 8.dp else 3.dp
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
-            Image(
-                painter = painterResource(previewRes),
-                contentDescription = title,
-                contentScale = if (previewRes == Res.drawable.menu_bg) ContentScale.Crop else ContentScale.Fit,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(if (previewRes == Res.drawable.menu_bg) 0.dp else 14.dp)
-            )
+            if (game.type == HubGameType.SOLITAIRE) {
+                SolitaireFanPreview(
+                    modifier = Modifier
+                        .align(Alignment.TopCenter)
+                        .padding(top = 14.dp)
+                )
+            } else {
+                Image(
+                    painter = painterResource(game.previewRes),
+                    contentDescription = game.title,
+                    contentScale = if (game.previewRes == Res.drawable.menu_bg) ContentScale.Crop else ContentScale.Fit,
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(if (game.previewRes == Res.drawable.menu_bg) 0.dp else 14.dp)
+                )
+            }
 
             Box(
                 modifier = Modifier
@@ -259,7 +267,7 @@ private fun GameTableCardItem(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
-                    text = title,
+                    text = game.title,
                     color = Color.White,
                     fontWeight = FontWeight.ExtraBold,
                     fontSize = 14.sp,
@@ -275,7 +283,7 @@ private fun GameTableCardItem(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = description,
+                        text = game.description,
                         color = AppColors.TextSecondary,
                         fontSize = 11.sp,
                         lineHeight = 14.sp,
@@ -292,19 +300,56 @@ private fun GameTableCardItem(
                         .width(104.dp)
                         .height(26.dp)
                         .background(
-                            if (enabled) accentColor.copy(alpha = 0.2f) else AppColors.BadgeDark,
+                            if (enabled) game.accentColor.copy(alpha = 0.2f) else AppColors.BadgeDark,
                             AppStyles.ChipShape
                         )
-                        .border(1.dp, accentColor, AppStyles.ChipShape),
+                        .border(1.dp, game.accentColor, AppStyles.ChipShape),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
                         text = stringResource(if (enabled) Res.string.hub_play else Res.string.hub_game_soon_title),
-                        color = if (enabled) accentColor else AppColors.TextMuted,
+                        color = if (enabled) game.accentColor else AppColors.TextMuted,
                         fontWeight = FontWeight.ExtraBold,
                         fontSize = 11.sp,
                         letterSpacing = 1.sp,
                         maxLines = 1
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SolitaireFanPreview(modifier: Modifier = Modifier) {
+    val fanCards = listOf(
+        Triple(Res.drawable.ace_spades, -18f, (-22).dp),
+        Triple(Res.drawable.ace_hearts, -6f, (-7).dp),
+        Triple(Res.drawable.ace_clubs, 6f, 7.dp),
+        Triple(Res.drawable.ace_diamonds, 18f, 22.dp)
+    )
+
+    Box(
+        modifier = modifier.size(120.dp, 96.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        fanCards.forEach { (iconRes, angle, offsetX) ->
+            Card(
+                modifier = Modifier
+                    .width(52.dp)
+                    .height(74.dp)
+                    .offset(x = offsetX)
+                    .rotate(angle),
+                shape = RoundedCornerShape(6.dp),
+                border = BorderStroke(1.dp, Color(0xFFB0BEC5)),
+                backgroundColor = Color(0xFFF3F7F9),
+                elevation = 4.dp
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    Image(
+                        painter = painterResource(iconRes),
+                        contentDescription = null,
+                        modifier = Modifier.size(28.dp)
                     )
                 }
             }

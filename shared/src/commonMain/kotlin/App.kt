@@ -35,6 +35,8 @@ import games.skirmish.ui.GameTableScreen
 import games.skirmish.ui.HudTourOverlay
 import games.skirmish.ui.MainMenuScreen
 import games.skirmish.ui.RoundOverDialog
+import games.solitaire.engine.SolitaireEngine
+import games.solitaire.ui.SolitaireTableScreen
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.delay
 import model.DurakPhase
@@ -60,6 +62,7 @@ fun App(
     val blackjackEngine = remember { BlackjackEngine() }
     val pokerEngine = remember { PokerEngine() }
     val bridgeEngine = remember { BridgeEngine() }
+    val solitaireEngine = remember { SolitaireEngine() }
 
     val currentScreen = rememberSaveable { mutableStateOf(AppScreen.HUB) }
     val selectedPlayers = rememberSaveable { mutableStateOf(2) }
@@ -71,12 +74,14 @@ fun App(
     val blackjackAwarded = rememberSaveable { mutableStateOf(false) }
     val pokerAwarded = rememberSaveable { mutableStateOf(false) }
     val bridgeAwarded = rememberSaveable { mutableStateOf(false) }
+    val solitaireAwarded = rememberSaveable { mutableStateOf(false) }
 
     val seenQuickRules = rememberSaveable { mutableStateOf(false) }
     val seenDurakRules = rememberSaveable { mutableStateOf(false) }
     val seenBlackjackRules = rememberSaveable { mutableStateOf(false) }
     val seenPokerRules = rememberSaveable { mutableStateOf(false) }
     val seenBridgeRules = rememberSaveable { mutableStateOf(false) }
+    val seenSolitaireRules = rememberSaveable { mutableStateOf(false) }
 
     val showMenu = rememberSaveable { mutableStateOf(false) }
     val showQuickRules = rememberSaveable { mutableStateOf(false) }
@@ -89,10 +94,11 @@ fun App(
     val blackjackState = blackjackEngine.state
     val pokerState = pokerEngine.state
     val bridgeState = bridgeEngine.state
+    val solitaireState = solitaireEngine.state
 
     val anyDialogOpen = showMenu.value || showQuickRules.value || showFullRules.value || showCollection.value || showHudTour.value
 
-    // Начисление трофеев за победу в каждом из 5 режимов
+    // Начисление трофеев за победу в каждом из 6 режимов
     LaunchedEffect(state.phase, state.matchWinnerIndex, state.roundNumber) {
         if (state.phase == TurnPhase.ROUND_OVER && state.matchWinnerIndex == 0) {
             val total = state.players.firstOrNull { it.isHuman }?.totalCredits ?: 0
@@ -137,6 +143,15 @@ fun App(
             onTrophyEarned()
         } else if (bridgeState.phase != BridgePhase.MATCH_WIN) {
             bridgeAwarded.value = false
+        }
+    }
+
+    LaunchedEffect(solitaireState.isWon) {
+        if (solitaireState.isWon && !solitaireAwarded.value) {
+            solitaireAwarded.value = true
+            onTrophyEarned()
+        } else if (!solitaireState.isWon) {
+            solitaireAwarded.value = false
         }
     }
 
@@ -225,6 +240,16 @@ fun App(
                                         currentScreen.value = AppScreen.BRIDGE_GAME
                                         if (!seenBridgeRules.value) {
                                             seenBridgeRules.value = true
+                                            showQuickRules.value = true
+                                        }
+                                    }
+                                    HubGameType.SOLITAIRE -> {
+                                        if (solitaireState.isWon) {
+                                            solitaireEngine.startNewGame()
+                                        }
+                                        currentScreen.value = AppScreen.SOLITAIRE_GAME
+                                        if (!seenSolitaireRules.value) {
+                                            seenSolitaireRules.value = true
                                             showQuickRules.value = true
                                         }
                                     }
@@ -330,6 +355,13 @@ fun App(
                     AppScreen.BRIDGE_GAME -> {
                         BridgeTableScreen(
                             engine = bridgeEngine,
+                            onOpenMenu = { showMenu.value = true }
+                        )
+                    }
+
+                    AppScreen.SOLITAIRE_GAME -> {
+                        SolitaireTableScreen(
+                            engine = solitaireEngine,
                             onOpenMenu = { showMenu.value = true }
                         )
                     }

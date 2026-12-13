@@ -386,4 +386,17 @@
     <string name="br_rule_4">4. Queens (Wild): Play a Queen on anything to choose the next suit. Finishing a round with a Queen adds +20/+40 bonus penalty to rivals!</string>
     <string name="br_rule_5">5. Card Points: Ace = 11, King = 4, Queen = 3, Jack = 2, 6–10 = face value. Reaching exactly 101 resets your score to 0!</string>
 
+    <string name="hub_game_solitaire_title">SOLITAIRE</string>
+    <string name="hub_game_solitaire_desc">Classic Klondike • Clear all 52 cards for a Trophy</string>
+    <string name="sol_moves">Moves: %1$d</string>
+    <string name="sol_auto_finish">AUTO-FINISH</string>
+    <string name="sol_new_game">NEW DEAL</string>
+    <string name="sol_win">SOLITAIRE CLEARED! +1 Trophy 🏆</string>
+    <string name="sol_rules_title">Quick Rules — Klondike Solitaire</string>
+    <string name="sol_rule_1">1. Goal: Move all 52 cards to the 4 top foundation piles, sorted by suit from Ace up to King, to earn +1 Trophy 🏆!</string>
+    <string name="sol_rule_2">2. Tableau Columns: Build stacks downward in alternating colors (e.g., Red 7 on Black 8). Only a King can fill an empty column.</string>
+    <string name="sol_rule_3">3. Controls: Tap any face-up card (or stack) to select it, then tap a target column or foundation pile to move it.</string>
+    <string name="sol_rule_4">4. Stock Pile: Tap the top-left deck to draw cards when you run out of moves on the board.</string>
+    <string name="sol_rule_5">5. Auto-Finish: Once every hidden card on the board is revealed, tap AUTO-FINISH to complete the game instantly!</string>
+
 </resources>
