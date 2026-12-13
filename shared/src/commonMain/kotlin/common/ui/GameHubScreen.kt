@@ -31,7 +31,9 @@ import theme.AppStyles
 
 enum class HubGameType {
     SKIRMISH,
-    DURAK
+    DURAK,
+    BLACKJACK,
+    POKER
 }
 
 @Composable
@@ -105,17 +107,13 @@ fun GameHubScreen(
 
             Spacer(Modifier.height(if (isLandscape) 18.dp else 24.dp))
 
-            val cardModifier = if (isLandscape) {
-                Modifier.width(185.dp).height(235.dp)
-            } else {
-                Modifier.width(156.dp).height(215.dp)
-            }
-
             if (isLandscape) {
                 Row(
-                    horizontalArrangement = Arrangement.spacedBy(16.dp),
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
+                    val landscapeCardMod = Modifier.weight(1f).height(225.dp)
                     GameTableCardItem(
                         title = stringResource(Res.string.hub_game_skirmish_title),
                         description = stringResource(Res.string.hub_game_skirmish_desc),
@@ -123,7 +121,7 @@ fun GameHubScreen(
                         accentColor = AppColors.AccentBright,
                         enabled = true,
                         onClick = { onSelectGame(HubGameType.SKIRMISH) },
-                        modifier = cardModifier
+                        modifier = landscapeCardMod
                     )
                     GameTableCardItem(
                         title = stringResource(Res.string.hub_game_durak_title),
@@ -132,19 +130,29 @@ fun GameHubScreen(
                         accentColor = AppColors.AccentGold,
                         enabled = true,
                         onClick = { onSelectGame(HubGameType.DURAK) },
-                        modifier = cardModifier
+                        modifier = landscapeCardMod
                     )
                     GameTableCardItem(
-                        title = stringResource(Res.string.hub_game_soon_title),
-                        description = stringResource(Res.string.hub_game_soon_desc),
+                        title = stringResource(Res.string.hub_game_blackjack_title),
+                        description = stringResource(Res.string.hub_game_blackjack_desc),
                         previewRes = Res.drawable.ace_spades,
-                        accentColor = AppColors.BorderMuted,
-                        enabled = false,
-                        onClick = {},
-                        modifier = cardModifier
+                        accentColor = AppColors.AccentGreen,
+                        enabled = true,
+                        onClick = { onSelectGame(HubGameType.BLACKJACK) },
+                        modifier = landscapeCardMod
+                    )
+                    GameTableCardItem(
+                        title = stringResource(Res.string.hub_game_poker_title),
+                        description = stringResource(Res.string.hub_game_poker_desc),
+                        previewRes = Res.drawable.queen_melania,
+                        accentColor = AppColors.AccentTrump,
+                        enabled = true,
+                        onClick = { onSelectGame(HubGameType.POKER) },
+                        modifier = landscapeCardMod
                     )
                 }
             } else {
+                val portraitCardMod = Modifier.width(156.dp).height(215.dp)
                 Column(
                     verticalArrangement = Arrangement.spacedBy(14.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
@@ -157,7 +165,7 @@ fun GameHubScreen(
                             accentColor = AppColors.AccentBright,
                             enabled = true,
                             onClick = { onSelectGame(HubGameType.SKIRMISH) },
-                            modifier = cardModifier
+                            modifier = portraitCardMod
                         )
                         GameTableCardItem(
                             title = stringResource(Res.string.hub_game_durak_title),
@@ -166,21 +174,28 @@ fun GameHubScreen(
                             accentColor = AppColors.AccentGold,
                             enabled = true,
                             onClick = { onSelectGame(HubGameType.DURAK) },
-                            modifier = cardModifier
+                            modifier = portraitCardMod
                         )
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                         GameTableCardItem(
-                            title = stringResource(Res.string.hub_game_soon_title),
-                            description = stringResource(Res.string.hub_game_soon_desc),
+                            title = stringResource(Res.string.hub_game_blackjack_title),
+                            description = stringResource(Res.string.hub_game_blackjack_desc),
                             previewRes = Res.drawable.ace_spades,
-                            accentColor = AppColors.BorderMuted,
-                            enabled = false,
-                            onClick = {},
-                            modifier = cardModifier
+                            accentColor = AppColors.AccentGreen,
+                            enabled = true,
+                            onClick = { onSelectGame(HubGameType.BLACKJACK) },
+                            modifier = portraitCardMod
                         )
-                        // Невидимый симметричный слот, чтобы карточка "Скоро" стояла ровно под левой колонкой
-                        Spacer(modifier = cardModifier)
+                        GameTableCardItem(
+                            title = stringResource(Res.string.hub_game_poker_title),
+                            description = stringResource(Res.string.hub_game_poker_desc),
+                            previewRes = Res.drawable.queen_melania,
+                            accentColor = AppColors.AccentTrump,
+                            enabled = true,
+                            onClick = { onSelectGame(HubGameType.POKER) },
+                            modifier = portraitCardMod
+                        )
                     }
                 }
             }
@@ -242,15 +257,14 @@ private fun GameTableCardItem(
                     text = title,
                     color = Color.White,
                     fontWeight = FontWeight.ExtraBold,
-                    fontSize = 15.sp,
-                    letterSpacing = 1.2.sp,
+                    fontSize = 14.sp,
+                    letterSpacing = 1.sp,
                     textAlign = TextAlign.Center,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
                 Spacer(Modifier.height(4.dp))
 
-                // Фиксированная высота под 2 строки описания, чтобы кнопки стояли строго на одном уровне
                 Box(
                     modifier = Modifier.height(30.dp),
                     contentAlignment = Alignment.Center
@@ -268,7 +282,6 @@ private fun GameTableCardItem(
 
                 Spacer(Modifier.height(8.dp))
 
-                // Единая симметричная плашка-кнопка снизу для всех карточек
                 Box(
                     modifier = Modifier
                         .width(104.dp)

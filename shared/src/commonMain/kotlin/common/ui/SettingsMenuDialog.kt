@@ -1,4 +1,5 @@
 package common.ui
+
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.*
 import androidx.compose.runtime.Composable
@@ -13,10 +14,13 @@ import skirmish.shared.generated.resources.*
 import theme.AppColors
 import theme.AppStyles
 import theme.AppTypography
+
 @Composable
 fun SettingsMenuDialog(
     isHub: Boolean = false,
     isDurak: Boolean = false,
+    isBlackjack: Boolean = false,
+    isPoker: Boolean = false,
     use52Cards: Boolean = true,
     inGame: Boolean,
     canBackToHub: Boolean = false,
@@ -50,8 +54,16 @@ fun SettingsMenuDialog(
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth()
                 )
+
                 // Короткие правила показываем в любой игре (кроме главного стола HUB)
                 if (!isHub) {
+                    val rulesTitleRes = when {
+                        isPoker -> Res.string.pk_rules_title
+                        isBlackjack -> Res.string.bj_rules_title
+                        isDurak -> Res.string.durak_rules_title
+                        else -> Res.string.quick_rules_title
+                    }
+
                     OutlinedButton(
                         onClick = { onDismiss(); onOpenQuickRules() },
                         modifier = Modifier.fillMaxWidth().height(38.dp),
@@ -60,14 +72,14 @@ fun SettingsMenuDialog(
                         colors = AppStyles.secondaryButtonColors()
                     ) {
                         Text(
-                            text = stringResource(if (isDurak) Res.string.durak_rules_title else Res.string.quick_rules_title),
+                            text = stringResource(rulesTitleRes),
                             fontWeight = FontWeight.SemiBold,
                             fontSize = 14.sp
                         )
                     }
 
                     // Полные правила — только в меню Skirmish
-                    if (!isDurak && !inGame) {
+                    if (!isDurak && !isBlackjack && !isPoker && !inGame) {
                         OutlinedButton(
                             onClick = { onDismiss(); onOpenFullRules() },
                             modifier = Modifier.fillMaxWidth().height(38.dp),
@@ -79,14 +91,25 @@ fun SettingsMenuDialog(
                         }
                     }
 
-                    // Коллекция — в меню Skirmish и в меню Дурака
-                    if (!inGame) {
-                        val collectionLabel = if (isDurak) {
-                            val title = stringResource(Res.string.hub_game_durak_title)
-                            val deckText = stringResource(if (use52Cards) Res.string.durak_deck_52 else Res.string.durak_deck_36)
-                            "title (deckText)"
-                        } else {
-                            stringResource(Res.string.settings_collection)
+                    // Коллекция — в меню Skirmish, в меню Дурака, в Блэкджеке и в Покере
+                    if (!inGame || isBlackjack || isPoker) {
+                        val collectionLabel = when {
+                            isPoker -> {
+                                val title = stringResource(Res.string.hub_game_poker_title)
+                                val deckText = stringResource(Res.string.durak_deck_52)
+                                "$title ($deckText)"
+                            }
+                            isBlackjack -> {
+                                val title = stringResource(Res.string.hub_game_blackjack_title)
+                                val deckText = stringResource(Res.string.durak_deck_52)
+                                "$title ($deckText)"
+                            }
+                            isDurak -> {
+                                val title = stringResource(Res.string.hub_game_durak_title)
+                                val deckText = stringResource(if (use52Cards) Res.string.durak_deck_52 else Res.string.durak_deck_36)
+                                "$title ($deckText)"
+                            }
+                            else -> stringResource(Res.string.settings_collection)
                         }
 
                         OutlinedButton(
@@ -152,10 +175,12 @@ fun SettingsMenuDialog(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
+                    val isDirectMatch = isBlackjack || isPoker
                     OutlinedButton(
                         onClick = {
                             onDismiss()
                             when {
+                                isDirectMatch -> onBackToHub()
                                 inGame -> onExitMatch()
                                 canBackToHub -> onBackToHub()
                                 else -> onExitApp()
@@ -167,6 +192,7 @@ fun SettingsMenuDialog(
                         contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp)
                     ) {
                         val exitLabel = when {
+                            isDirectMatch -> Res.string.btn_back_to_hub
                             inGame -> Res.string.btn_menu
                             canBackToHub -> Res.string.btn_back_to_hub
                             else -> Res.string.btn_exit_app
