@@ -262,4 +262,42 @@
     <string name="tour_done">完成！</string>
     <string name="settings_hud_tour">界面导览 (HUD)</string>
 
+    <!-- Game Hub -->
+    <string name="hub_subtitle">选择桌面卡牌游戏</string>
+    <string name="hub_game_skirmish_title">遭遇战</string>
+    <string name="hub_game_skirmish_desc">2–5人阵营战术对决</string>
+    <string name="hub_game_durak_title">傻瓜牌 (DURAK)</string>
+    <string name="hub_game_durak_desc">经典2–4人纸牌对战（36或52张牌）</string>
+    <string name="hub_game_soon_title">敬请期待</string>
+    <string name="hub_game_soon_desc">新牌桌开发中</string>
+    <string name="hub_play">开始</string>
+    <string name="btn_back_to_hub">← 返回牌桌大厅</string>
+
+    <!-- Durak -->
+    <string name="durak_deck_52">52张牌</string>
+    <string name="durak_deck_36">36张牌</string>
+    <string name="durak_btn_pass">过牌</string>
+    <string name="durak_btn_take">收牌</string>
+    <string name="durak_status_your_attack">你的回合（进攻）</string>
+    <string name="durak_status_your_defense">请防守！</string>
+    <string name="durak_status_bot_turn">对手思考中...</string>
+    <string name="durak_status_cleanup">清理牌桌...</string>
+    <string name="durak_win">胜利！对手输了</string>
+    <string name="durak_lose">失败！你成了傻瓜</string>
+    <string name="durak_draw">平局！</string>
+    <string name="durak_play_again">再来一局</string>
+    <!-- Durak Menu -->
+    <string name="durak_menu_deck_label">选择牌组数量</string>
+    <string name="durak_menu_players_label">选择玩家人数 (2–4)</string>
+    <string name="durak_menu_summary">%1$d 名玩家  •  %2$d 张牌</string>
+    <string name="durak_menu_start">开始游戏</string>
+    <!-- Durak Quick Rules -->
+    <string name="durak_rules_title">快速规则 — 傻瓜牌 (Durak)</string>
+    <string name="durak_rule_1">1. 目标：尽快出完手中所有牌。最后手里还剩牌的玩家为输家。</string>
+    <string name="durak_rule_2">2. 进攻与防守：出1张牌进攻，用同花色更大的牌或任意王牌（将牌）防守。</string>
+    <string name="durak_rule_3">3. 添牌：玩家可继续打出桌上已出现点数的牌（桌上最多6张进攻牌）。</string>
+    <string name="durak_rule_4">4. 回合结束：全部防住后点击“过牌”弃牌；无法防住时点击“收牌”。</string>
+    <string name="durak_rule_5">5. 补牌：玩家从牌堆补满6张牌。第一个出完牌即可获得 +1 奖杯 🏆！</string>
+    <string name="durak_safe">安全过关！未成输家（仅第一名获 🏆）</string>
+
 </resources>

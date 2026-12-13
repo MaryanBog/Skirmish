@@ -262,4 +262,41 @@
     <string name="tour_done">Got it!</string>
     <string name="settings_hud_tour">Screen Guide (HUD)</string>
 
+    <!-- Game Hub -->
+    <string name="hub_subtitle">SELECT A CARD GAME ON THE TABLE</string>
+    <string name="hub_game_skirmish_title">SKIRMISH</string>
+    <string name="hub_game_skirmish_desc">Tactical 2–5 player faction battle</string>
+    <string name="hub_game_durak_title">DURAK</string>
+    <string name="hub_game_durak_desc">Classic 2–4 player card game (36 or 52 cards)</string>
+    <string name="hub_game_soon_title">COMING SOON</string>
+    <string name="hub_game_soon_desc">New table in development</string>
+    <string name="hub_play">PLAY</string>
+    <string name="btn_back_to_hub">← TABLE HUB</string>
+    <!-- Durak -->
+    <string name="durak_deck_52">52 cards</string>
+    <string name="durak_deck_36">36 cards</string>
+    <string name="durak_btn_pass">DONE (PASS)</string>
+    <string name="durak_btn_take">TAKE CARDS</string>
+    <string name="durak_status_your_attack">Your attack</string>
+    <string name="durak_status_your_defense">Defend!</string>
+    <string name="durak_status_bot_turn">Rival thinking...</string>
+    <string name="durak_status_cleanup">Clearing table...</string>
+    <string name="durak_win">VICTORY! Rival is Durak</string>
+    <string name="durak_lose">DEFEAT! You are Durak</string>
+    <string name="durak_draw">DRAW!</string>
+    <string name="durak_play_again">PLAY AGAIN</string>
+    <!-- Durak Menu -->
+    <string name="durak_menu_deck_label">Select deck size</string>
+    <string name="durak_menu_players_label">Select number of players (2–4)</string>
+    <string name="durak_menu_summary">%1$d Players  •  %2$d Cards</string>
+    <string name="durak_menu_start">START DURAK</string>
+    <!-- Durak Quick Rules -->
+    <string name="durak_rules_title">Quick Rules — Durak</string>
+    <string name="durak_rule_1">1. Goal: Shed all your cards. The last player left with cards is the Durak (loser).</string>
+    <string name="durak_rule_2">2. Attack &amp; Defense: Attack with 1 card. Defend with a higher card of the same suit or any Trump.</string>
+    <string name="durak_rule_3">3. Throw-In: Players may add cards matching any rank already on the table (up to 6 cards total).</string>
+    <string name="durak_rule_4">4. Bout End: If all cards are beaten, press Pass (cards discarded). If you can't defend, press Take.</string>
+    <string name="durak_rule_5">5. Draw: Players draw up to 6 cards from the deck. Be first out to earn +1 Trophy 🏆!</string>
+    <string name="durak_safe">SAFE! Not Durak (1st place wins 🏆)</string>
+
 </resources>

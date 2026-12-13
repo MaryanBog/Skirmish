@@ -261,4 +261,41 @@
     <string name="tour_done">Готово!</string>
     <string name="settings_hud_tour">Обзор экрана (HUD)</string>
 
+    <!-- Game Hub -->
+    <string name="hub_subtitle">ВЫБЕРИТЕ КАРТОЧНУЮ ИГРУ НА СТОЛЕ</string>
+    <string name="hub_game_skirmish_title">SKIRMISH</string>
+    <string name="hub_game_skirmish_desc">Тактическая битва фракций (2–5 игроков)</string>
+    <string name="hub_game_durak_title">ДУРАК</string>
+    <string name="hub_game_durak_desc">Классика • 2–4 игрока, колода 36 или 52 карты</string>
+    <string name="hub_game_soon_title">СКОРО</string>
+    <string name="hub_game_soon_desc">Новый стол в разработке</string>
+    <string name="hub_play">ИГРАТЬ</string>
+    <string name="btn_back_to_hub">← К СТОЛУ ИГР</string>
+
+    <!-- Durak -->
+    <string name="durak_deck_52">52 карты</string>
+    <string name="durak_deck_36">36 карт</string>
+    <string name="durak_btn_pass">БИТО</string>
+    <string name="durak_btn_take">БЕРУ</string>
+    <string name="durak_status_your_attack">Ваш ход (атака)</string>
+    <string name="durak_status_your_defense">Отбивайтесь!</string>
+    <string name="durak_status_bot_turn">Ход соперника...</string>
+    <string name="durak_status_cleanup">Уборка стола...</string>
+    <string name="durak_win">ПОБЕДА! Соперник в дураках</string>
+    <string name="durak_lose">ПОРАЖЕНИЕ! Вы остались в дураках</string>
+    <string name="durak_draw">НИЧЬЯ!</string>
+    <string name="durak_play_again">СЫГРАТЬ ЕЩЁ</string>
+    <!-- Durak Menu -->
+    <string name="durak_menu_deck_label">Выберите размер колоды</string>
+    <string name="durak_menu_players_label">Выберите количество игроков (2–4)</string>
+    <string name="durak_menu_summary">%1$d игрока  •  %2$d карт</string>
+    <string name="durak_menu_start">НАЧАТЬ ИГРУ</string>
+    <!-- Durak Quick Rules -->
+    <string name="durak_rules_title">Быстрые правила — Дурак</string>
+    <string name="durak_rule_1">1. Цель: Сбросить все карты с руки. Последний игрок с картами остаётся в дураках.</string>
+    <string name="durak_rule_2">2. Атака и защита: Ходите 1 картой. Отбивайтесь старшей картой той же масти или любым Козырем.</string>
+    <string name="durak_rule_3">3. Подкидывание: Можно подкидывать карты любого достоинства, уже лежащего на столе (до 6 карт).</string>
+    <string name="durak_rule_4">4. Конец хода: Если всё побито — жмите «Бито». Если нечем отбиться — жмите «Беру».</string>
+    <string name="durak_rule_5">5. Добор: Игроки добирают из колоды до 6 карт. Выйдите первым, чтобы получить +1 Трофей 🏆!</string>
+    <string name="durak_safe">НЕ ДУРАК! (Кубок 🏆 только за 1-е место)</string>
 </resources>
