@@ -22,8 +22,8 @@ android {
         applicationId = "com.hullhaven.skirmish"
         minSdk = (findProperty("android.minSdk") as String).toInt()
         targetSdk = (findProperty("android.targetSdk") as String).toInt()
-        versionCode = 4
-        versionName = "2.1"
+        versionCode = 5
+        versionName = "2.2"
     }
     buildTypes {
         getByName("release") {
