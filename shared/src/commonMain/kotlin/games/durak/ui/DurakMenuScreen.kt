@@ -37,7 +37,7 @@ fun DurakMenuScreen(
         val isLandscape = maxWidth > maxHeight
 
         Image(
-            painter = painterResource(Res.drawable.menu_bg),
+            painter = painterResource(Res.drawable.king_trump),
             contentDescription = null,
             contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxSize()

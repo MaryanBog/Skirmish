@@ -49,39 +49,54 @@ enum class CardRank(val value: Int, val shortLabel: String) {
 
 data class ClassicCard(
     val suit: CardSuit,
-    val rank: CardRank
+    val rank: CardRank,
+    val isJoker: Boolean = false,
+    val jokerVariant: String? = null
 ) {
-    val id: String = "${suit.name}_${rank.value}"
+    val id: String = if (isJoker) "joker_${jokerVariant ?: "unknown"}" else "${suit.name}_${rank.value}"
+
+    val displayLabel: String
+        get() = if (isJoker) "Joker" else rank.shortLabel
 
     val figureArt: DrawableResource?
-        get() = when (suit) {
-            CardSuit.HEARTS -> when (rank) {
-                CardRank.KING -> Res.drawable.king_trump
-                CardRank.QUEEN -> Res.drawable.queen_melania
-                CardRank.JACK -> Res.drawable.jack_musk
-                else -> null
+        get() {
+            if (isJoker) {
+                return when (jokerVariant) {
+                    "black" -> Res.drawable.joker_black
+                    "red" -> Res.drawable.joker_red
+                    else -> null
+                }
             }
-            CardSuit.SPADES -> when (rank) {
-                CardRank.KING -> Res.drawable.king_macron
-                CardRank.QUEEN -> Res.drawable.queen_meloni
-                CardRank.JACK -> Res.drawable.jack_starmer
-                else -> null
-            }
-            CardSuit.CLUBS -> when (rank) {
-                CardRank.KING -> Res.drawable.king_clubs
-                CardRank.QUEEN -> Res.drawable.queen_clubs
-                CardRank.JACK -> Res.drawable.jack_clubs
-                else -> null
-            }
-            CardSuit.DIAMONDS -> when (rank) {
-                CardRank.KING -> Res.drawable.king_xi
-                CardRank.QUEEN -> Res.drawable.queen_peng
-                CardRank.JACK -> Res.drawable.jack_li
-                else -> null
+            return when (suit) {
+                CardSuit.HEARTS -> when (rank) {
+                    CardRank.KING -> Res.drawable.king_trump
+                    CardRank.QUEEN -> Res.drawable.queen_melania
+                    CardRank.JACK -> Res.drawable.jack_musk
+                    else -> null
+                }
+                CardSuit.SPADES -> when (rank) {
+                    CardRank.KING -> Res.drawable.king_macron
+                    CardRank.QUEEN -> Res.drawable.queen_meloni
+                    CardRank.JACK -> Res.drawable.jack_starmer
+                    else -> null
+                }
+                CardSuit.CLUBS -> when (rank) {
+                    CardRank.KING -> Res.drawable.king_clubs
+                    CardRank.QUEEN -> Res.drawable.queen_clubs
+                    CardRank.JACK -> Res.drawable.jack_clubs
+                    else -> null
+                }
+                CardSuit.DIAMONDS -> when (rank) {
+                    CardRank.KING -> Res.drawable.king_xi
+                    CardRank.QUEEN -> Res.drawable.queen_peng
+                    CardRank.JACK -> Res.drawable.jack_li
+                    else -> null
+                }
             }
         }
 
     fun beats(attackCard: ClassicCard, trumpSuit: CardSuit): Boolean {
+        if (isJoker || attackCard.isJoker) return false
         if (suit == attackCard.suit) {
             return rank.value > attackCard.rank.value
         }
@@ -89,15 +104,21 @@ data class ClassicCard(
     }
 
     companion object {
-        fun buildDeck(use52Cards: Boolean = true): List<ClassicCard> {
+        fun buildDeck(use52Cards: Boolean = true, includeJokers: Boolean = false): List<ClassicCard> {
             val ranks = if (use52Cards) {
                 CardRank.entries
             } else {
                 CardRank.entries.filter { it.value >= 6 }
             }
-            return CardSuit.entries.flatMap { suit ->
+            val deck = CardSuit.entries.flatMap { suit ->
                 ranks.map { rank -> ClassicCard(suit = suit, rank = rank) }
             }
+            return if (includeJokers) {
+                deck + listOf(
+                    ClassicCard(suit = CardSuit.SPADES, rank = CardRank.ACE, isJoker = true, jokerVariant = "black"),
+                    ClassicCard(suit = CardSuit.HEARTS, rank = CardRank.ACE, isJoker = true, jokerVariant = "red")
+                )
+            } else deck
         }
     }
 }

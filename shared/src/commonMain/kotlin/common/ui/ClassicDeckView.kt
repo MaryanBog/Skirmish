@@ -12,7 +12,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -22,6 +21,10 @@ import common.model.ClassicCard
 import org.jetbrains.compose.resources.painterResource
 import theme.AppColors
 import theme.AppStyles
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import skirmish.shared.generated.resources.Res
+import skirmish.shared.generated.resources.card_back
 
 @Composable
 fun CardBackView(
@@ -38,26 +41,14 @@ fun CardBackView(
         backgroundColor = AppColors.CardBackground,
         elevation = 3.dp
     ) {
-        Box(
+        Image(
+            painter = painterResource(Res.drawable.card_back),
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
             modifier = Modifier
                 .fillMaxSize()
-                .padding(4.dp)
-                .border(1.dp, AppColors.BorderSubtle, RoundedCornerShape(5.dp))
-                .background(
-                    Brush.linearGradient(
-                        listOf(AppColors.SurfaceDark, AppColors.CardActive)
-                    ),
-                    RoundedCornerShape(5.dp)
-                ),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                text = "H",
-                color = AppColors.AccentBright.copy(alpha = 0.55f),
-                fontWeight = FontWeight.ExtraBold,
-                fontSize = if (compact) 16.sp else 24.sp
-            )
-        }
+                .clip(RoundedCornerShape(8.dp))
+        )
     }
 }
 
