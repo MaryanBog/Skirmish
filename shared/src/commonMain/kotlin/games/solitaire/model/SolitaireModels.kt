@@ -9,6 +9,7 @@ data class TableauCard(
 )
 
 sealed interface SolitaireSelection {
+    data object Stock : SolitaireSelection
     data object Waste : SolitaireSelection
     data class Foundation(val suit: CardSuit) : SolitaireSelection
     data class Tableau(val columnIndex: Int, val cardIndex: Int) : SolitaireSelection

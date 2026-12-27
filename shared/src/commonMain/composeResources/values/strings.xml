@@ -214,7 +214,16 @@
     <string name="bot_short_3">Grom</string>
     <string name="bot_short_4">Nyx</string>
 
-    <string name="settings_title">Settings &amp; Info</string>
+    <string name="settings_audio">Audio</string>
+    <string name="settings_desk_layout">Desk layout</string>
+    <string name="settings_desk_normal">Normal</string>
+    <string name="settings_desk_compact">Compact</string>
+    <string name="settings_sound">Sound</string>
+    <string name="settings_music">Music</string>
+    <string name="settings_modules">Game modules</string>
+    <string name="settings_modules_min">Keep at least one game enabled.</string>
+    <string name="settings_about">About</string>
+    <string name="settings_title">Settings</string>
     <string name="settings_language">Language: English</string>
     <string name="settings_collection">Fighters Collection (151)</string>
     <string name="btn_close">Close</string>
@@ -382,7 +391,7 @@
     <string name="br_rules_title">Quick Rules — Bridge 101</string>
     <string name="br_rule_1">1. Goal: Empty your hand first in each round. Rivals gain penalty points for remaining cards. Last player under 101 points wins +1 Trophy 🏆!</string>
     <string name="br_rule_2">2. Matching: Play a card matching the top discard's suit or rank (or any Queen). You can stack multiple cards of the same rank.</string>
-    <string name="br_rule_3">3. Action Cards: 6 = next draws 1 &amp; skips; 7 = next draws 2 &amp; skips; Ace = next skips turn; King of Spades = next draws 4 &amp; skips.</string>
+    <string name="br_rule_3">3. Action cards: 6 = next draws 1 and must play; 7 = next draws 2 and skips; 8 = cover it yourself; Ace = skip; King of Spades = next draws 4 and skips. Draw until a legal move when required. Penalties stack and apply before scoring.</string>
     <string name="br_rule_4">4. Queens (Wild): Play a Queen on anything to choose the next suit. Finishing a round with a Queen adds +20/+40 bonus penalty to rivals!</string>
     <string name="br_rule_5">5. Card Points: Ace = 11, King = 4, Queen = 3, Jack = 2, 6–10 = face value. Reaching exactly 101 resets your score to 0!</string>
 
@@ -399,4 +408,54 @@
     <string name="sol_rule_4">4. Stock Pile: Tap the top-left deck to draw cards when you run out of moves on the board.</string>
     <string name="sol_rule_5">5. Auto-Finish: Once every hidden card on the board is revealed, tap AUTO-FINISH to complete the game instantly!</string>
 
+
+    <string name="hub_game_hearts_title">HEARTS</string>
+    <string name="hub_game_hearts_desc">Trick-Taking • Avoid Hearts &amp; Queen of Spades for a Trophy</string>
+    <string name="ht_pass_btn">PASS (%1$d/3)</string>
+    <string name="ht_pass_left">Select 3 cards to pass LEFT</string>
+    <string name="ht_pass_right">Select 3 cards to pass RIGHT</string>
+    <string name="ht_pass_across">Select 3 cards to pass ACROSS</string>
+    <string name="ht_pass_none">No passing this round — 2♣ leads!</string>
+    <string name="ht_table_empty">2♣ starts the round</string>
+    <string name="ht_hearts_broken">♥ Hearts Broken</string>
+    <string name="ht_hearts_locked">♥ Hearts Locked</string>
+    <string name="ht_trick_taken">%1$s takes the trick</string>
+    <string name="ht_round_over">Round over! You took +%1$d penalty pts</string>
+    <string name="ht_shoot_moon">SHOOT THE MOON! %1$s gives +26 pts to rivals!</string>
+    <string name="ht_match_win">VICTORY! Lowest score (%1$d pts) +1 Trophy 🏆</string>
+    <string name="ht_match_lose">MATCH OVER! Your final score: %1$d pts</string>
+    <string name="ht_rules_title">Quick Rules — Hearts</string>
+    <string name="ht_rule_1">1. Goal: Avoid penalty points! When any player reaches 100 points, the player with the LOWEST score wins +1 Trophy 🏆.</string>
+    <string name="ht_rule_2">2. Card Pass: Before each round, select 3 cards to pass Left, Right, Across, or None (every 4th round).</string>
+    <string name="ht_rule_3">3. Trick Rules: The holder of 2♣ leads first. You must follow the lead suit if able. Highest card of the lead suit takes the trick (no trumps).</string>
+    <string name="ht_rule_4">4. Penalties &amp; Broken Hearts: Each Heart = 1 pt, Queen of Spades (♠Q) = 13 pts. You cannot lead Hearts until a Heart has been discarded, or drop penalties on trick 1.</string>
+    <string name="ht_rule_5">5. Shoot the Moon: Capture ALL 26 penalty points in a single round to score 0 while all rivals get +26 points!</string>
+
+
+    <string name="hub_game_thousand_title">THOUSAND (1000)</string>
+    <string name="hub_game_thousand_desc">Bidding &amp; Marriages • Reach 1000 pts for a Trophy</string>
+    <string name="th_contract_chip">%1$s: %2$d</string>
+    <string name="th_talon_title">TALON (3 CARDS)</string>
+    <string name="th_bidding_box">Current Bid: %1$d</string>
+    <string name="th_declare_box">Your Contract: %1$d</string>
+    <string name="th_table_waiting">Lead a card to start the trick</string>
+    <string name="th_pass_btn">PASS</string>
+    <string name="th_discard_btn">GIVE (%1$d/2)</string>
+    <string name="th_play_bid_btn">PLAY %1$d</string>
+    <string name="th_your_bid">Your turn to bid (+5) or pass</string>
+    <string name="th_bot_bid">%1$s is bidding...</string>
+    <string name="th_talon_won">%1$s takes the talon for %2$d!</string>
+    <string name="th_discard_hint">Select 2 cards to give 1 to each rival</string>
+    <string name="th_declare_hint">Confirm your contract or raise by +5</string>
+    <string name="th_round_over">Round over! Your score change: %1$s pts</string>
+    <string name="th_match_win">VICTORY! You reached %1$d pts +1 Trophy 🏆</string>
+    <string name="th_match_lose">MATCH OVER! Rival reached 1000 pts (Your score: %1$d)</string>
+    <string name="th_rules_title">Quick Rules — Thousand (1000)</string>
+    <string name="th_rule_1">1. Goal: First player to reach 1000 points wins +1 Trophy 🏆. Deck has 24 cards (9, J, Q, K, 10, A — 120 pts total).</string>
+    <string name="th_rule_2">2. Card Values &amp; Rank: A = 11, 10 = 10, K = 4, Q = 3, J = 2, 9 = 0. Strength order: 9 &lt; J &lt; Q &lt; K &lt; 10 &lt; A.</string>
+    <string name="th_rule_3">3. Bidding &amp; Talon: Bid from 100 in steps of 5. Winner reveals the 3-card talon, takes it, and gives 1 card to each rival.</string>
+    <string name="th_rule_4">4. Marriages (K + Q): Leading K or Q while holding its pair declares a Marriage, sets Trump, and scores ♥100, ♦80, ♣60, or ♠40.</string>
+    <string name="th_rule_5">5. Barrel &amp; Bolts: At 880 pts (Barrel), you must win a bid of 120+ within 3 tries or drop -120. Three 0-pt rounds (Bolts) also deduct -120 pts.</string>
+
+    <string name="th_surrender_btn">SURRENDER (-%1$d)</string>
 </resources>

@@ -19,9 +19,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -40,6 +42,8 @@ enum class HubGameType {
     BLACKJACK,
     POKER,
     BRIDGE,
+    HEARTS,
+    THOUSAND,
     SOLITAIRE
 }
 
@@ -53,9 +57,11 @@ private data class HubGameCardData(
 
 @Composable
 fun GameHubScreen(
+    visibleGames: Set<HubGameType> = HubGameType.entries.toSet(),
     trophies: Int,
     onOpenMenu: () -> Unit,
-    onSelectGame: (HubGameType) -> Unit
+    onSelectGame: (HubGameType) -> Unit,
+    deskLayout: HubDeskLayout = HubDeskLayout.NORMAL
 ) {
     val games = listOf(
         HubGameCardData(
@@ -94,16 +100,31 @@ fun GameHubScreen(
             accentColor = Color(0xFF26A69A)
         ),
         HubGameCardData(
+            type = HubGameType.HEARTS,
+            title = stringResource(Res.string.hub_game_hearts_title),
+            description = stringResource(Res.string.hub_game_hearts_desc),
+            previewRes = Res.drawable.hearts_cover,
+            accentColor = Color(0xFFE53935)
+        ),
+        HubGameCardData(
+            type = HubGameType.THOUSAND,
+            title = stringResource(Res.string.hub_game_thousand_title),
+            description = stringResource(Res.string.hub_game_thousand_desc),
+            previewRes = Res.drawable.thousand_cover,
+            accentColor = Color(0xFFFFB300)
+        ),
+        HubGameCardData(
             type = HubGameType.SOLITAIRE,
             title = stringResource(Res.string.hub_game_solitaire_title),
             description = stringResource(Res.string.hub_game_solitaire_desc),
             previewRes = Res.drawable.ace_hearts,
             accentColor = Color(0xFFFF7043)
         )
-    )
+    ).filter { it.type in visibleGames }
 
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val isLandscape = maxWidth > maxHeight
+        val compact = deskLayout == HubDeskLayout.COMPACT
 
         HexGridBackground(modifier = Modifier.fillMaxSize())
 
@@ -140,34 +161,42 @@ fun GameHubScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(
-                    top = if (isLandscape) 44.dp else 64.dp,
+                    top = if (compact) 64.dp else if (isLandscape) 44.dp else 64.dp,
                     bottom = 16.dp,
                     start = 12.dp,
                     end = 12.dp
                 ),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
+            verticalArrangement = if (compact) Arrangement.Top else Arrangement.Center
         ) {
             Text(
-                text = "HULLHAVEN",
+                text = "SKIRMISH",
                 color = AppColors.TextOnLightTable,
                 fontWeight = FontWeight.ExtraBold,
-                fontSize = 28.sp,
+                fontSize = if (compact) 24.sp else 28.sp,
                 letterSpacing = 5.sp
             )
-            Spacer(Modifier.height(4.dp))
-            Text(
-                text = stringResource(Res.string.hub_subtitle),
-                color = AppColors.TextOnLightTable.copy(alpha = 0.78f),
-                fontWeight = FontWeight.Bold,
-                fontSize = 12.sp,
-                letterSpacing = 1.5.sp,
-                textAlign = TextAlign.Center
-            )
+            if (!compact) {
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    text = stringResource(Res.string.hub_subtitle),
+                    color = AppColors.TextOnLightTable.copy(alpha = 0.78f),
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 12.sp,
+                    letterSpacing = 1.5.sp,
+                    textAlign = TextAlign.Center
+                )
+            }
 
-            Spacer(Modifier.height(if (isLandscape) 16.dp else 20.dp))
+            Spacer(Modifier.height(if (compact) 12.dp else if (isLandscape) 16.dp else 20.dp))
 
-            if (isLandscape) {
+            if (compact) {
+                CompactGameDesk(
+                    games = games,
+                    onSelectGame = onSelectGame,
+                    modifier = Modifier.fillMaxWidth().weight(1f, fill = false)
+                )
+            } else if (isLandscape) {
                 LazyRow(
                     modifier = Modifier.fillMaxWidth(),
                     contentPadding = PaddingValues(horizontal = 8.dp),
@@ -184,7 +213,8 @@ fun GameHubScreen(
                     }
                 }
             } else {
-                val portraitCardMod = Modifier.width(156.dp).height(205.dp)
+                val portraitCardWidth = ((this@BoxWithConstraints.maxWidth - 24.dp - 14.dp) / 2).coerceIn(1.dp, 156.dp)
+                val portraitCardMod = Modifier.width(portraitCardWidth).height(205.dp)
                 Column(
                     modifier = Modifier.verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -212,12 +242,88 @@ fun GameHubScreen(
 }
 
 @Composable
+private fun CompactGameDesk(
+    games: List<HubGameCardData>,
+    onSelectGame: (HubGameType) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    BoxWithConstraints(modifier = modifier) {
+        val columns = compactDeskColumns(maxWidth.value)
+        val gap = 10.dp
+        val cardWidth = ((maxWidth - gap * (columns - 1)) / columns).coerceIn(1.dp, 176.dp)
+        Column(
+            modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(gap),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            games.chunked(columns).forEach { rowGames ->
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(gap, Alignment.CenterHorizontally)
+                ) {
+                    rowGames.forEach { game ->
+                        CompactGameCardItem(
+                            game = game,
+                            onClick = { onSelectGame(game.type) },
+                            modifier = Modifier.width(cardWidth)
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun CompactGameCardItem(
+    game: HubGameCardData,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val labelHeight = (32f * LocalDensity.current.fontScale + 4f).dp.coerceAtLeast(36.dp)
+    Card(
+        modifier = modifier.clickable(role = Role.Button, onClick = onClick),
+        shape = RoundedCornerShape(12.dp),
+        border = BorderStroke(1.dp, game.accentColor.copy(alpha = 0.75f)),
+        backgroundColor = AppColors.CardBackground,
+        elevation = 2.dp
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 7.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            HubModuleIcon(type = game.type, accent = game.accentColor)
+            Spacer(Modifier.height(3.dp))
+            Box(
+                modifier = Modifier.fillMaxWidth().height(labelHeight),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = game.title,
+                    color = AppColors.TextPrimary,
+                    fontWeight = FontWeight.SemiBold,
+                    fontSize = 13.sp,
+                    lineHeight = 16.sp,
+                    textAlign = TextAlign.Center,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+        }
+    }
+}
+
+@Composable
 private fun GameTableCardItem(
     game: HubGameCardData,
     enabled: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val isFullBleedCover = game.previewRes == Res.drawable.menu_bg ||
+            game.previewRes == Res.drawable.hearts_cover ||
+            game.previewRes == Res.drawable.thousand_cover
+
     Card(
         modifier = modifier
             .alpha(if (enabled) 1f else 0.72f)
@@ -238,10 +344,10 @@ private fun GameTableCardItem(
                 Image(
                     painter = painterResource(game.previewRes),
                     contentDescription = game.title,
-                    contentScale = if (game.previewRes == Res.drawable.menu_bg) ContentScale.Crop else ContentScale.Fit,
+                    contentScale = if (isFullBleedCover) ContentScale.Crop else ContentScale.Fit,
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(if (game.previewRes == Res.drawable.menu_bg) 0.dp else 14.dp)
+                        .padding(if (isFullBleedCover) 0.dp else 14.dp)
                 )
             }
 

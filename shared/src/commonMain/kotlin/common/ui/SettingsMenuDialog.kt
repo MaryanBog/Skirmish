@@ -1,14 +1,20 @@
 package common.ui
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.*
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
 import org.jetbrains.compose.resources.stringResource
 import skirmish.shared.generated.resources.*
 import theme.AppColors
@@ -16,13 +22,15 @@ import theme.AppStyles
 import theme.AppTypography
 
 @Composable
-fun SettingsMenuDialog(
+fun SettingsScreen(
     isHub: Boolean = false,
     isDurak: Boolean = false,
     isBlackjack: Boolean = false,
     isPoker: Boolean = false,
     isBridge: Boolean = false,
     isSolitaire: Boolean = false,
+    isHearts: Boolean = false,
+    isThousand: Boolean = false,
     use52Cards: Boolean = true,
     inGame: Boolean,
     canBackToHub: Boolean = false,
@@ -34,32 +42,46 @@ fun SettingsMenuDialog(
     onOpenCollection: () -> Unit,
     onToggleSound: () -> Unit,
     onToggleMusic: () -> Unit,
+    visibleGames: Set<HubGameType> = HubGameType.entries.toSet(),
+    onVisibleGamesChange: (Set<HubGameType>) -> Unit = {},
+    onSelectLanguage: (String) -> Unit = {},
+    appVersion: String = "2.3",
     onToggleLanguage: () -> Unit,
     onExitMatch: () -> Unit,
     onBackToHub: () -> Unit = {},
-    onExitApp: () -> Unit = {}
+    onExitApp: () -> Unit = {},
+    deskLayout: HubDeskLayout = HubDeskLayout.NORMAL,
+    onDeskLayoutChange: (HubDeskLayout) -> Unit = {}
 ) {
-    Dialog(onDismissRequest = onDismiss) {
-        Surface(
-            shape = AppStyles.DialogShape,
-            color = AppColors.SurfaceDark,
-            border = AppStyles.SubtleBorder
-        ) {
-            Column(
-                modifier = Modifier.padding(18.dp).fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+    Surface(modifier = Modifier.fillMaxSize(), color = AppColors.Background) {
+        Column(Modifier.fillMaxSize()) {
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
+                TextButton(
+                    onClick = onDismiss,
+                    modifier = Modifier.size(48.dp),
+                    contentPadding = PaddingValues(0.dp)
+                ) {
+                    Text("←", color = AppColors.AccentBright, fontSize = 24.sp)
+                }
                 Text(
                     text = stringResource(Res.string.settings_title),
                     color = AppColors.AccentBright,
                     style = AppTypography.DialogTitle,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.weight(1f)
                 )
-
-                // Короткие правила показываем в любой игре (кроме главного стола HUB)
+            }
+            Divider(color = AppColors.AccentBright.copy(alpha = 0.3f))
+            Column(
+                modifier = Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
                 if (!isHub) {
                     val rulesTitleRes = when {
+                        isThousand -> Res.string.th_rules_title
+                        isHearts -> Res.string.ht_rules_title
                         isSolitaire -> Res.string.sol_rules_title
                         isBridge -> Res.string.br_rules_title
                         isPoker -> Res.string.pk_rules_title
@@ -82,8 +104,7 @@ fun SettingsMenuDialog(
                         )
                     }
 
-                    // Полные правила — только в меню Skirmish
-                    if (!isDurak && !isBlackjack && !isPoker && !isBridge && !isSolitaire && !inGame) {
+                    if (!isDurak && !isBlackjack && !isPoker && !isBridge && !isSolitaire && !isHearts && !isThousand && !inGame) {
                         OutlinedButton(
                             onClick = { onDismiss(); onOpenFullRules() },
                             modifier = Modifier.fillMaxWidth().height(38.dp),
@@ -95,9 +116,18 @@ fun SettingsMenuDialog(
                         }
                     }
 
-                    // Коллекция — во всех играх (36 или 52 карты для классики, 151 для Skirmish)
-                    if (!inGame || isBlackjack || isPoker || isBridge || isSolitaire) {
+                    if (!inGame || isBlackjack || isPoker || isBridge || isSolitaire || isHearts || isThousand) {
                         val collectionLabel = when {
+                            isThousand -> {
+                                val title = stringResource(Res.string.hub_game_thousand_title)
+                                val deckText = stringResource(Res.string.durak_deck_36)
+                                "$title ($deckText)"
+                            }
+                            isHearts -> {
+                                val title = stringResource(Res.string.hub_game_hearts_title)
+                                val deckText = stringResource(Res.string.durak_deck_52)
+                                "$title ($deckText)"
+                            }
                             isSolitaire -> {
                                 val title = stringResource(Res.string.hub_game_solitaire_title)
                                 val deckText = stringResource(Res.string.durak_deck_52)
@@ -138,49 +168,97 @@ fun SettingsMenuDialog(
                     }
                 }
 
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    OutlinedButton(
-                        onClick = onToggleSound,
-                        modifier = Modifier.weight(1f).height(38.dp),
-                        shape = AppStyles.ButtonShape,
-                        border = if (soundEnabled) AppStyles.AccentBorder else AppStyles.SubtleBorder,
-                        colors = if (soundEnabled) AppStyles.accentOutlinedColors() else AppStyles.secondaryButtonColors(),
-                        contentPadding = PaddingValues(horizontal = 6.dp)
-                    ) {
-                        Text(
-                            text = stringResource(if (soundEnabled) Res.string.settings_sound_on else Res.string.settings_sound_off),
-                            fontWeight = FontWeight.SemiBold,
-                            fontSize = 13.sp
-                        )
-                    }
-
-                    OutlinedButton(
-                        onClick = onToggleMusic,
-                        modifier = Modifier.weight(1f).height(38.dp),
-                        shape = AppStyles.ButtonShape,
-                        border = if (musicEnabled) AppStyles.AccentBorder else AppStyles.SubtleBorder,
-                        colors = if (musicEnabled) AppStyles.accentOutlinedColors() else AppStyles.secondaryButtonColors(),
-                        contentPadding = PaddingValues(horizontal = 6.dp)
-                    ) {
-                        Text(
-                            text = stringResource(if (musicEnabled) Res.string.settings_music_on else Res.string.settings_music_off),
-                            fontWeight = FontWeight.SemiBold,
-                            fontSize = 13.sp
-                        )
+                if (!isHub) SettingsSectionDivider()
+                SettingsSectionTitle(stringResource(Res.string.settings_audio))
+                BoxWithConstraints(Modifier.fillMaxWidth()) {
+                    if (maxWidth >= 300.dp && LocalDensity.current.fontScale <= 1.25f) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                            SettingsSwitch(
+                                stringResource(Res.string.settings_sound), soundEnabled, onToggleSound,
+                                modifier = Modifier.weight(1f)
+                            )
+                            SettingsSwitch(
+                                stringResource(Res.string.settings_music), musicEnabled, onToggleMusic,
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
+                    } else {
+                        Column {
+                            SettingsSwitch(stringResource(Res.string.settings_sound), soundEnabled, onToggleSound)
+                            SettingsSwitch(stringResource(Res.string.settings_music), musicEnabled, onToggleMusic)
+                        }
                     }
                 }
+                var languageMenu by remember { mutableStateOf(false) }
+                Box(Modifier.fillMaxWidth()) {
+                    OutlinedButton(
+                        onClick = { languageMenu = true },
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                        shape = AppStyles.ButtonShape,
+                        colors = AppStyles.accentOutlinedColors()
+                    ) {
+                        Text(stringResource(Res.string.settings_language), modifier = Modifier.weight(1f))
+                        Text("▾")
+                    }
+                    DropdownMenu(expanded = languageMenu, onDismissRequest = { languageMenu = false }) {
+                        listOf("en" to "English", "ru" to "Русский", "zh-CN" to "简体中文").forEach { (tag, name) ->
+                            DropdownMenuItem(onClick = { languageMenu = false; onSelectLanguage(tag) }) { Text(name) }
+                        }
+                    }
+                }
+                if (isHub) {
+                    SettingsSectionDivider()
+                    SettingsSectionTitle(stringResource(Res.string.settings_desk_layout))
+                    DeskLayoutOptions(deskLayout, onDeskLayoutChange)
 
-                OutlinedButton(
-                    onClick = onToggleLanguage,
-                    modifier = Modifier.fillMaxWidth().height(38.dp),
-                    shape = AppStyles.ButtonShape,
-                    border = AppStyles.AccentBorder,
-                    colors = AppStyles.accentOutlinedColors()
-                ) {
-                    Text(text = stringResource(Res.string.settings_language), fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+                    SettingsSectionDivider()
+                    SettingsSectionTitle(stringResource(Res.string.settings_modules))
+                    val modules = listOf(
+                        HubGameType.SKIRMISH to Res.string.hub_game_skirmish_title,
+                        HubGameType.DURAK to Res.string.hub_game_durak_title,
+                        HubGameType.BLACKJACK to Res.string.hub_game_blackjack_title,
+                        HubGameType.POKER to Res.string.hub_game_poker_title,
+                        HubGameType.BRIDGE to Res.string.hub_game_bridge_title,
+                        HubGameType.HEARTS to Res.string.hub_game_hearts_title,
+                        HubGameType.THOUSAND to Res.string.hub_game_thousand_title,
+                        HubGameType.SOLITAIRE to Res.string.hub_game_solitaire_title
+                    )
+                    BoxWithConstraints(Modifier.fillMaxWidth()) {
+                        val columns = if (maxWidth >= 300.dp && LocalDensity.current.fontScale <= 1.25f) 2 else 1
+                        Column {
+                            modules.chunked(columns).forEach { rowModules ->
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    rowModules.forEach { (game, label) ->
+                                        val checked = game in visibleGames
+                                        val enabled = !checked || visibleGames.size > 1
+                                        ModuleToggle(
+                                            label = stringResource(label),
+                                            checked = checked,
+                                            enabled = enabled,
+                                            onToggle = {
+                                                if (enabled) {
+                                                    onVisibleGamesChange(if (checked) visibleGames - game else visibleGames + game)
+                                                }
+                                            },
+                                            modifier = Modifier.weight(1f)
+                                        )
+                                    }
+                                    repeat(columns - rowModules.size) { Spacer(Modifier.weight(1f)) }
+                                }
+                            }
+                        }
+                    }
+                    if (visibleGames.size <= 1) {
+                        Text(stringResource(Res.string.settings_modules_min), color = AppColors.TextSecondary, fontSize = 12.sp)
+                    }
+
+                    SettingsSectionDivider()
+                    SettingsSectionTitle(stringResource(Res.string.settings_about))
+                    Text("Skirmish · $appVersion", color = AppColors.TextPrimary, fontSize = 14.sp)
+                    Text("Lockrion · lockrion.com", color = AppColors.TextSecondary, fontSize = 13.sp)
                 }
 
                 Spacer(Modifier.height(2.dp))
@@ -189,7 +267,7 @@ fun SettingsMenuDialog(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    val isDirectMatch = isBlackjack || isPoker || isBridge || isSolitaire
+                    val isDirectMatch = isBlackjack || isPoker || isBridge || isSolitaire || isHearts || isThousand
                     OutlinedButton(
                         onClick = {
                             onDismiss()
@@ -218,16 +296,130 @@ fun SettingsMenuDialog(
                         )
                     }
 
-                    Button(
-                        onClick = onDismiss,
-                        shape = AppStyles.ButtonShape,
-                        colors = AppStyles.primaryButtonColors(),
-                        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp)
-                    ) {
-                        Text(text = stringResource(Res.string.btn_close), style = AppTypography.PrimaryButtonText)
-                    }
+
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun SettingsSectionTitle(label: String) {
+    Text(
+        label,
+        modifier = Modifier.padding(top = 4.dp, bottom = 2.dp),
+        color = AppColors.AccentBright,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 13.sp
+    )
+}
+
+@Composable
+private fun SettingsSectionDivider() {
+    Divider(modifier = Modifier.padding(vertical = 6.dp), color = AppColors.BorderSubtle)
+}
+
+@Composable
+private fun SettingsSwitch(
+    label: String,
+    checked: Boolean,
+    onToggle: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        modifier.fillMaxWidth().heightIn(min = 48.dp)
+            .toggleable(value = checked, role = Role.Switch, onValueChange = { onToggle() }),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(label, modifier = Modifier.weight(1f), color = AppColors.TextPrimary, fontSize = 14.sp)
+        Switch(
+            checked = checked,
+            onCheckedChange = null,
+            colors = SwitchDefaults.colors(checkedThumbColor = AppColors.AccentBright)
+        )
+    }
+}
+
+@Composable
+private fun DeskLayoutOptions(
+    selected: HubDeskLayout,
+    onSelect: (HubDeskLayout) -> Unit
+) {
+    BoxWithConstraints(Modifier.fillMaxWidth().selectableGroup()) {
+        val horizontal = maxWidth >= 300.dp && LocalDensity.current.fontScale <= 1.25f
+        if (horizontal) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                DeskLayoutOption(HubDeskLayout.NORMAL, selected, onSelect, Modifier.weight(1f))
+                DeskLayoutOption(HubDeskLayout.COMPACT, selected, onSelect, Modifier.weight(1f))
+            }
+        } else {
+            Column {
+                DeskLayoutOption(HubDeskLayout.NORMAL, selected, onSelect)
+                DeskLayoutOption(HubDeskLayout.COMPACT, selected, onSelect)
+            }
+        }
+    }
+}
+
+@Composable
+private fun DeskLayoutOption(
+    option: HubDeskLayout,
+    selected: HubDeskLayout,
+    onSelect: (HubDeskLayout) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val checked = option == selected
+    Row(
+        modifier.fillMaxWidth().heightIn(min = 48.dp)
+            .selectable(selected = checked, role = Role.RadioButton, onClick = { onSelect(option) })
+            .padding(horizontal = 4.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        RadioButton(
+            selected = checked,
+            onClick = null,
+            colors = RadioButtonDefaults.colors(selectedColor = AppColors.AccentBright, unselectedColor = AppColors.TextMuted)
+        )
+        Spacer(Modifier.width(8.dp))
+        Text(
+            text = stringResource(if (option == HubDeskLayout.NORMAL) Res.string.settings_desk_normal else Res.string.settings_desk_compact),
+            color = AppColors.TextPrimary,
+            fontSize = 14.sp
+        )
+    }
+}
+
+@Composable
+private fun ModuleToggle(
+    label: String,
+    checked: Boolean,
+    enabled: Boolean,
+    onToggle: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        modifier.fillMaxWidth().heightIn(min = 48.dp)
+            .toggleable(value = checked, enabled = enabled, role = Role.Checkbox, onValueChange = { onToggle() }),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Checkbox(
+            checked = checked,
+            enabled = enabled,
+            onCheckedChange = null,
+            colors = CheckboxDefaults.colors(
+                checkedColor = AppColors.AccentBright,
+                uncheckedColor = AppColors.TextMuted,
+                checkmarkColor = AppColors.TextDarkOnAccent,
+                disabledColor = AppColors.TextMuted
+            )
+        )
+        Spacer(Modifier.width(8.dp))
+        Text(
+            text = label,
+            modifier = Modifier.weight(1f),
+            color = if (enabled) AppColors.TextPrimary else AppColors.TextMuted,
+            fontSize = 13.sp,
+            lineHeight = 16.sp
+        )
     }
 }

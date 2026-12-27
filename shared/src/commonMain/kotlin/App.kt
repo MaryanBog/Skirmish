@@ -16,6 +16,7 @@ import common.ui.AppDialogsHost
 import common.ui.AppScreen
 import common.ui.GameHubScreen
 import common.ui.HubGameType
+import common.ui.HubDeskLayout
 import games.blackjack.engine.BlackjackEngine
 import games.blackjack.model.BlackjackPhase
 import games.blackjack.ui.BlackjackTableScreen
@@ -37,6 +38,12 @@ import games.skirmish.ui.MainMenuScreen
 import games.skirmish.ui.RoundOverDialog
 import games.solitaire.engine.SolitaireEngine
 import games.solitaire.ui.SolitaireTableScreen
+import games.hearts.engine.HeartsEngine
+import games.hearts.model.HeartsPhase
+import games.hearts.ui.HeartsTableScreen
+import games.thousand.engine.ThousandEngine
+import games.thousand.model.ThousandPhase
+import games.thousand.ui.ThousandTableScreen
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.delay
 import model.DurakPhase
@@ -54,15 +61,26 @@ fun App(
     onTrophyEarned: () -> Unit = {},
     onToggleSound: () -> Unit = {},
     onToggleMusic: () -> Unit = {},
+    visibleGames: Set<HubGameType> = HubGameType.entries.toSet(),
+    onVisibleGamesChange: (Set<HubGameType>) -> Unit = {},
+    onSelectLanguage: (String) -> Unit = {},
+    appVersion: String = "2.3",
     onToggleLanguage: () -> Unit = {},
-    onExitApp: () -> Unit = {}
+    onExitApp: () -> Unit = {},
+    deskLayout: HubDeskLayout = HubDeskLayout.NORMAL,
+    onDeskLayoutChange: (HubDeskLayout) -> Unit = {}
 ) {
+    val selectedDeskLayout = remember(deskLayout) { mutableStateOf(deskLayout) }
+    val enabledGames = remember { mutableStateOf(visibleGames) }
+    LaunchedEffect(visibleGames) { enabledGames.value = visibleGames }
     val skirmishEngine = remember { SkirmishEngine() }
     val durakEngine = remember { DurakEngine() }
     val blackjackEngine = remember { BlackjackEngine() }
     val pokerEngine = remember { PokerEngine() }
     val bridgeEngine = remember { BridgeEngine() }
     val solitaireEngine = remember { SolitaireEngine() }
+    val heartsEngine = remember { HeartsEngine() }
+    val thousandEngine = remember { ThousandEngine() }
 
     val currentScreen = rememberSaveable { mutableStateOf(AppScreen.HUB) }
     val selectedPlayers = rememberSaveable { mutableStateOf(2) }
@@ -75,6 +93,8 @@ fun App(
     val pokerAwarded = rememberSaveable { mutableStateOf(false) }
     val bridgeAwarded = rememberSaveable { mutableStateOf(false) }
     val solitaireAwarded = rememberSaveable { mutableStateOf(false) }
+    val heartsAwarded = rememberSaveable { mutableStateOf(false) }
+    val thousandAwarded = rememberSaveable { mutableStateOf(false) }
 
     val seenQuickRules = rememberSaveable { mutableStateOf(false) }
     val seenDurakRules = rememberSaveable { mutableStateOf(false) }
@@ -82,6 +102,8 @@ fun App(
     val seenPokerRules = rememberSaveable { mutableStateOf(false) }
     val seenBridgeRules = rememberSaveable { mutableStateOf(false) }
     val seenSolitaireRules = rememberSaveable { mutableStateOf(false) }
+    val seenHeartsRules = rememberSaveable { mutableStateOf(false) }
+    val seenThousandRules = rememberSaveable { mutableStateOf(false) }
 
     val showMenu = rememberSaveable { mutableStateOf(false) }
     val showQuickRules = rememberSaveable { mutableStateOf(false) }
@@ -95,6 +117,8 @@ fun App(
     val pokerState = pokerEngine.state
     val bridgeState = bridgeEngine.state
     val solitaireState = solitaireEngine.state
+    val heartsState = heartsEngine.state
+    val thousandState = thousandEngine.state
 
     val anyDialogOpen = showMenu.value || showQuickRules.value || showFullRules.value || showCollection.value || showHudTour.value
 
@@ -143,6 +167,24 @@ fun App(
             onTrophyEarned()
         } else if (bridgeState.phase != BridgePhase.MATCH_WIN) {
             bridgeAwarded.value = false
+        }
+    }
+
+    LaunchedEffect(thousandState.phase) {
+        if (thousandState.phase == ThousandPhase.MATCH_WIN && !thousandAwarded.value) {
+            thousandAwarded.value = true
+            onTrophyEarned()
+        } else if (thousandState.phase != ThousandPhase.MATCH_WIN) {
+            thousandAwarded.value = false
+        }
+    }
+
+    LaunchedEffect(heartsState.phase) {
+        if (heartsState.phase == HeartsPhase.MATCH_WIN && !heartsAwarded.value) {
+            heartsAwarded.value = true
+            onTrophyEarned()
+        } else if (heartsState.phase != HeartsPhase.MATCH_WIN) {
+            heartsAwarded.value = false
         }
     }
 
@@ -197,7 +239,9 @@ fun App(
                 .navigationBarsPadding(),
             color = AppColors.Background
         ) {
-            if (showCollection.value) {
+            if (showMenu.value) {
+                // Settings replaces the game content instead of opening a modal.
+            } else if (showCollection.value) {
                 AppCollectionRouter(
                     currentScreen = currentScreen.value,
                     durakUse52Cards = durakUse52Cards.value,
@@ -207,6 +251,8 @@ fun App(
                 when (currentScreen.value) {
                     AppScreen.HUB -> {
                         GameHubScreen(
+                            visibleGames = enabledGames.value,
+                            deskLayout = selectedDeskLayout.value,
                             trophies = trophies,
                             onOpenMenu = { showMenu.value = true },
                             onSelectGame = { game ->
@@ -230,6 +276,26 @@ fun App(
                                         currentScreen.value = AppScreen.POKER_GAME
                                         if (!seenPokerRules.value) {
                                             seenPokerRules.value = true
+                                            showQuickRules.value = true
+                                        }
+                                    }
+                                    HubGameType.THOUSAND -> {
+                                        if (thousandState.phase == ThousandPhase.MATCH_WIN || thousandState.phase == ThousandPhase.MATCH_LOSE) {
+                                            thousandEngine.startNewMatch()
+                                        }
+                                        currentScreen.value = AppScreen.THOUSAND_GAME
+                                        if (!seenThousandRules.value) {
+                                            seenThousandRules.value = true
+                                            showQuickRules.value = true
+                                        }
+                                    }
+                                    HubGameType.HEARTS -> {
+                                        if (heartsState.phase == HeartsPhase.MATCH_WIN || heartsState.phase == HeartsPhase.MATCH_LOSE) {
+                                            heartsEngine.startNewMatch()
+                                        }
+                                        currentScreen.value = AppScreen.HEARTS_GAME
+                                        if (!seenHeartsRules.value) {
+                                            seenHeartsRules.value = true
                                             showQuickRules.value = true
                                         }
                                     }
@@ -359,6 +425,20 @@ fun App(
                         )
                     }
 
+                    AppScreen.THOUSAND_GAME -> {
+                        ThousandTableScreen(
+                            engine = thousandEngine,
+                            onOpenMenu = { showMenu.value = true }
+                        )
+                    }
+
+                    AppScreen.HEARTS_GAME -> {
+                        HeartsTableScreen(
+                            engine = heartsEngine,
+                            onOpenMenu = { showMenu.value = true }
+                        )
+                    }
+
                     AppScreen.SOLITAIRE_GAME -> {
                         SolitaireTableScreen(
                             engine = solitaireEngine,
@@ -384,6 +464,12 @@ fun App(
                 onDismissFullRules = { showFullRules.value = false },
                 onToggleSound = onToggleSound,
                 onToggleMusic = onToggleMusic,
+                visibleGames = enabledGames.value,
+                onVisibleGamesChange = { enabledGames.value = it; onVisibleGamesChange(it) },
+                deskLayout = selectedDeskLayout.value,
+                onDeskLayoutChange = { selectedDeskLayout.value = it; onDeskLayoutChange(it) },
+                onSelectLanguage = onSelectLanguage,
+                appVersion = appVersion,
                 onToggleLanguage = onToggleLanguage,
                 onExitMatch = {
                     currentScreen.value = when (currentScreen.value) {

@@ -10,6 +10,8 @@ import androidx.compose.material.ButtonDefaults
 import androidx.compose.material.OutlinedButton
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import kotlinx.coroutines.flow.collect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -33,6 +35,12 @@ fun SolitaireTableScreen(
     onOpenMenu: () -> Unit
 ) {
     val s = engine.state
+    val autoFinishing = engine.isAutoFinishing
+    LaunchedEffect(engine) {
+        androidx.compose.runtime.snapshotFlow { engine.state }.collect {
+            engine.autoFinish()
+        }
+    }
     val collectedCount = s.foundations.values.sumOf { it.size }
 
     Column(
@@ -84,24 +92,9 @@ fun SolitaireTableScreen(
                     )
                 }
 
-                if (s.canAutoFinish) {
-                    Button(
-                        onClick = { engine.autoFinish() },
-                        shape = AppStyles.ChipShape,
-                        colors = ButtonDefaults.buttonColors(backgroundColor = AppColors.AccentSuccessBtn),
-                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 0.dp),
-                        modifier = Modifier.height(28.dp)
-                    ) {
-                        Text(
-                            text = stringResource(Res.string.sol_auto_finish),
-                            color = Color.White,
-                            fontWeight = FontWeight.ExtraBold,
-                            fontSize = 11.sp
-                        )
-                    }
-                } else {
                     OutlinedButton(
                         onClick = { engine.startNewGame() },
+                        enabled = !autoFinishing,
                         shape = AppStyles.ChipShape,
                         border = AppStyles.SubtleBorder,
                         colors = AppStyles.secondaryButtonColors(),
@@ -114,11 +107,11 @@ fun SolitaireTableScreen(
                             fontSize = 10.sp
                         )
                     }
-                }
             }
 
             OutlinedButton(
                 onClick = onOpenMenu,
+                enabled = !autoFinishing,
                 modifier = Modifier.height(32.dp),
                 border = AppStyles.AccentBorder,
                 colors = AppStyles.accentOutlinedColors(),

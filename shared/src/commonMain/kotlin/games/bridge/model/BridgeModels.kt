@@ -1,5 +1,6 @@
 package games.bridge.model
 
+import games.bridge.engine.BridgeRules
 import common.model.CardSuit
 import common.model.ClassicCard
 
@@ -27,6 +28,8 @@ data class BridgeState(
     val activePlayerIndex: Int = 0,
     val hasDrawnThisTurn: Boolean = false,
     val stackedRankValue: Int? = null,
+    val mustPlay: Boolean = false,
+    val pendingPenalty: Int = 0,
     val roundWinnerIndex: Int = 0,
     val lastRoundPointsAdded: Map<Int, Int> = emptyMap(),
     val lastActorIndex: Int? = null,
@@ -34,6 +37,12 @@ data class BridgeState(
     val lastDrewCard: Boolean = false,
     val phase: BridgePhase = BridgePhase.PLAYING
 ) {
+    val canRecycle: Boolean get() = drawPile.isNotEmpty() || discardPile.size > 1
+    val hasValidCard: Boolean get() = players.getOrNull(activePlayerIndex)?.hand?.any { BridgeRules.canPlayCard(it, this) } == true
+    val canDraw: Boolean get() = stackedRankValue == null && canRecycle &&
+        (if (mustPlay) !hasValidCard else !hasDrawnThisTurn)
+    val canPass: Boolean get() = stackedRankValue != null ||
+        (if (mustPlay) !canRecycle && !hasValidCard else hasDrawnThisTurn || !canRecycle)
     val topDiscard: ClassicCard? get() = discardPile.lastOrNull()
     val humanPlayer: BridgePlayer? get() = players.firstOrNull { it.isHuman }
     val isHumanTurn: Boolean get() = phase == BridgePhase.PLAYING && activePlayerIndex == 0

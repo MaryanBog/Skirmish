@@ -20,3 +20,5 @@ captures/
 
 # Файлы ОС
 Thumbs.db
+# Android release artifacts
+/androidApp/release/

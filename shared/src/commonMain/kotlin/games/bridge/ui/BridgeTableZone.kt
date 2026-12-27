@@ -205,7 +205,7 @@ fun BridgeActionButtons(
 
         else -> {
             if (state.isHumanTurn) {
-                if (!state.hasDrawnThisTurn && state.stackedRankValue == null) {
+                if (state.canDraw) {
                     Button(
                         onClick = onDraw,
                         shape = AppStyles.ButtonShape,
@@ -219,7 +219,7 @@ fun BridgeActionButtons(
                             fontSize = 13.sp
                         )
                     }
-                } else {
+                } else if (state.canPass) {
                     Button(
                         onClick = onPass,
                         shape = AppStyles.ButtonShape,

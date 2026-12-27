@@ -10,15 +10,25 @@ import games.solitaire.model.SolitaireSelection
 import games.solitaire.model.SolitaireState
 import games.solitaire.model.TableauCard
 
-class SolitaireEngine {
-    var state by mutableStateOf(SolitaireState())
+class SolitaireEngine private constructor(
+    initialState: SolitaireState?,
+    private val waitForAutoFinishStep: suspend () -> Unit
+) {
+    constructor() : this(null, { kotlinx.coroutines.delay(100) })
+    internal constructor(initialState: SolitaireState) : this(initialState, {})
+
+    var state by mutableStateOf(initialState ?: SolitaireState())
+        private set
+
+    var isAutoFinishing by mutableStateOf(false)
         private set
 
     init {
-        startNewGame()
+        if (initialState == null) startNewGame()
     }
 
     fun startNewGame() {
+        if (isAutoFinishing) return
         var deck = ClassicCard.buildDeck(use52Cards = true).shuffled()
         val columns = List(7) { colIdx ->
             val count = colIdx + 1
@@ -42,7 +52,11 @@ class SolitaireEngine {
     }
 
     fun onStockTap() {
-        if (state.isWon) return
+        if (state.isWon || isAutoFinishing) return
+        drawStock()
+    }
+
+    private fun drawStock() {
         if (state.stock.isNotEmpty()) {
             val drawn = state.stock.first()
             SoundEvents.onCardPlay()
@@ -64,7 +78,7 @@ class SolitaireEngine {
     }
 
     fun onWasteTap() {
-        if (state.isWon || state.waste.isEmpty()) return
+        if (state.isWon || isAutoFinishing || state.waste.isEmpty()) return
         val topWaste = state.waste.last()
 
         if (state.selection == SolitaireSelection.Waste) {
@@ -76,7 +90,7 @@ class SolitaireEngine {
     }
 
     fun onFoundationTap(suit: CardSuit) {
-        if (state.isWon) return
+        if (state.isWon || isAutoFinishing) return
         val sel = state.selection
         if (sel != null) {
             val moved = tryMoveSelectionToFoundation(sel, suit)
@@ -93,7 +107,7 @@ class SolitaireEngine {
     }
 
     fun onTableauTap(columnIndex: Int, cardIndex: Int?) {
-        if (state.isWon) return
+        if (state.isWon || isAutoFinishing) return
         val targetCol = state.tableau[columnIndex]
         val sel = state.selection
 
@@ -119,21 +133,63 @@ class SolitaireEngine {
         }
     }
 
-    fun autoFinish() {
-        if (!state.canAutoFinish) return
-        val completedFoundations = CardSuit.entries.associateWith { suit ->
-            ClassicCard.buildDeck(use52Cards = true)
-                .filter { it.suit == suit }
-                .sortedBy { it.rank.value }
+    // Preflight on copies: never start unless every remaining card can be collected.
+    fun autoFinishPlan(): List<SolitaireSelection>? {
+        if (state.isWon || state.tableau.any { col -> col.any { !it.isFaceUp } }) return null
+        val columns = state.tableau.map { it.toMutableList() }
+        val stock = state.stock.toMutableList()
+        val waste = state.waste.toMutableList()
+        val piles = CardSuit.entries.associateWith { state.foundations[it].orEmpty().toMutableList() }
+        val plan = mutableListOf<SolitaireSelection>()
+        var drawsWithoutProgress = 0
+        while (piles.values.sumOf { it.size } < 52) {
+            val index = columns.indexOfFirst { col ->
+                col.lastOrNull()?.card?.let { SolitaireRules.canMoveToFoundation(it, it.suit, piles.getValue(it.suit)) } == true
+            }
+            val top = waste.lastOrNull()
+            if (index >= 0) {
+                val col = columns[index]
+                plan.add(SolitaireSelection.Tableau(index, col.lastIndex))
+                val card = col.removeAt(col.lastIndex).card
+                piles.getValue(card.suit).add(card)
+                drawsWithoutProgress = 0
+            } else if (top != null && SolitaireRules.canMoveToFoundation(top, top.suit, piles.getValue(top.suit))) {
+                plan.add(SolitaireSelection.Waste)
+                piles.getValue(top.suit).add(waste.removeAt(waste.lastIndex))
+                drawsWithoutProgress = 0
+            } else if (stock.isNotEmpty() || waste.isNotEmpty()) {
+                // Two complete passes also cover the existing reversed recycle order.
+                if (++drawsWithoutProgress > 2 * (stock.size + waste.size + 1)) return null
+                plan.add(SolitaireSelection.Stock)
+                if (stock.isNotEmpty()) waste.add(stock.removeAt(0))
+                else { stock.addAll(waste.reversed()); waste.clear() }
+            } else return null
         }
-        SoundEvents.onRoundWin()
-        state = state.copy(
-            foundations = completedFoundations,
-            tableau = List(7) { emptyList() },
-            selection = null,
-            moves = state.moves + 1,
-            isWon = true
-        )
+        return plan.takeIf { stock.isEmpty() && waste.isEmpty() && columns.all { it.isEmpty() } }
+    }
+
+    suspend fun autoFinish() {
+        if (isAutoFinishing) return
+        val plan = autoFinishPlan() ?: return
+        isAutoFinishing = true
+        try {
+            state = state.copy(selection = null)
+            for (source in plan) {
+                waitForAutoFinishStep()
+                if (source == SolitaireSelection.Stock) {
+                    drawStock()
+                } else {
+                    val card = when (source) {
+                        SolitaireSelection.Waste -> state.waste.lastOrNull()
+                        is SolitaireSelection.Tableau -> state.tableau[source.columnIndex].lastOrNull()?.card
+                        else -> null
+                    } ?: break
+                    if (!tryMoveSelectionToFoundation(source, card.suit)) break
+                }
+            }
+        } finally {
+            isAutoFinishing = false
+        }
     }
 
     private fun tryAutoMoveSingleCardToFoundation(card: ClassicCard, source: SolitaireSelection): Boolean {
@@ -143,7 +199,7 @@ class SolitaireEngine {
     private fun tryMoveSelectionToFoundation(source: SolitaireSelection, targetSuit: CardSuit): Boolean {
         val movingCard: ClassicCard = when (source) {
             SolitaireSelection.Waste -> state.waste.lastOrNull() ?: return false
-            is SolitaireSelection.Foundation -> return false
+            is SolitaireSelection.Foundation, SolitaireSelection.Stock -> return false
             is SolitaireSelection.Tableau -> {
                 val col = state.tableau[source.columnIndex]
                 if (source.cardIndex != col.lastIndex) return false
@@ -186,6 +242,7 @@ class SolitaireEngine {
 
     private fun tryMoveSelectionToTableau(source: SolitaireSelection, targetColIndex: Int): Boolean {
         val movingCards: List<TableauCard> = when (source) {
+            SolitaireSelection.Stock -> return false
             SolitaireSelection.Waste -> {
                 val top = state.waste.lastOrNull() ?: return false
                 listOf(TableauCard(top, isFaceUp = true))
@@ -213,6 +270,7 @@ class SolitaireEngine {
         var newTableau = state.tableau
 
         when (source) {
+            SolitaireSelection.Stock -> return false
             SolitaireSelection.Waste -> newWaste = newWaste.dropLast(1)
             is SolitaireSelection.Foundation -> {
                 newFoundations[source.suit] = newFoundations[source.suit].orEmpty().dropLast(1)

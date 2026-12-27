@@ -214,7 +214,16 @@
     <string name="bot_short_3">Гром</string>
     <string name="bot_short_4">Никс</string>
 
-    <string name="settings_title">Настройки и справочник</string>
+    <string name="settings_audio">Звук и музыка</string>
+    <string name="settings_desk_layout">Вид главного экрана</string>
+    <string name="settings_desk_normal">Обычный</string>
+    <string name="settings_desk_compact">Компактный</string>
+    <string name="settings_sound">Звук</string>
+    <string name="settings_music">Музыка</string>
+    <string name="settings_modules">Игровые модули</string>
+    <string name="settings_modules_min">Оставьте хотя бы одну игру включённой.</string>
+    <string name="settings_about">О приложении</string>
+    <string name="settings_title">Настройки</string>
     <string name="settings_language">Язык: Русский</string>
     <string name="settings_collection">Коллекция бойцов (151)</string>
     <string name="btn_close">Закрыть</string>
@@ -383,7 +392,7 @@
     <string name="br_rules_title">Быстрые правила — Бридж (101)</string>
     <string name="br_rule_1">1. Цель: Первым сбросить карты с руки. Остальным начисляются очки за оставшиеся карты. Выбейте соперников за 101 очко, чтобы получить +1 Трофей 🏆!</string>
     <string name="br_rule_2">2. Ход: Кладите карту в масть или достоинство верхней карты сброса (или любую Даму). Можно сбрасывать несколько карт одного номинала подряд.</string>
-    <string name="br_rule_3">3. Спецкарты: 6 — следующий берёт 1 и пропускает; 7 — берёт 2 и пропускает; Туз — пропуск хода; Король Пик — берёт 4 и пропускает.</string>
+    <string name="br_rule_3">3. Особые карты: 6 — следующий берёт 1 и ходит; 7 — берёт 2 и пропускает ход; 8 — закройте сами; туз — пропуск; король пик — 4 карты и пропуск. При обязательном ходе добирайте до подходящей карты. Штрафы суммируются до подсчёта очков.</string>
     <string name="br_rule_4">4. Дамы (заказ масти): Даму можно класть на любую карту и выбрать новую масть. Закончить раунд Дамой — соперникам +20/+40 штрафных очков!</string>
     <string name="br_rule_5">5. Очки карт: Туз — 11, Король — 4, Дама — 3, Валет — 2, 6–10 — по номиналу. Ровно 101 очко сгорает до 0!</string>
 
@@ -400,4 +409,54 @@
     <string name="sol_rule_4">4. Колода: Нажимайте на колоду в левом верхнем углу, чтобы открывать новые карты.</string>
     <string name="sol_rule_5">5. Автосбор: Когда все закрытые карты на столе перевёрнуты, появится кнопка «Автосбор» для мгновенного завершения!</string>
 
+
+    <string name="hub_game_hearts_title">ЧЕРВЫ</string>
+    <string name="hub_game_hearts_desc">Игра на взятки • Избегайте Червей и Дамы Пик ради Трофея</string>
+    <string name="ht_pass_btn">ПЕРЕДАТЬ (%1$d/3)</string>
+    <string name="ht_pass_left">Выберите 3 карты для передачи ВЛЕВО</string>
+    <string name="ht_pass_right">Выберите 3 карты для передачи ВПРАВО</string>
+    <string name="ht_pass_across">Выберите 3 карты для передачи НАПРОТИВ</string>
+    <string name="ht_pass_none">Раунд без обмена — ходит 2♣!</string>
+    <string name="ht_table_empty">Раунд начинает 2♣</string>
+    <string name="ht_hearts_broken">♥ Червы разбиты</string>
+    <string name="ht_hearts_locked">♥ Червы закрыты</string>
+    <string name="ht_trick_taken">Взятку забирает %1$s</string>
+    <string name="ht_round_over">Раунд окончен! Вы набрали +%1$d штрафных очков</string>
+    <string name="ht_shoot_moon">ПРОКРУТКА ЛУНЫ! %1$s даёт соперникам по +26 очков!</string>
+    <string name="ht_match_win">ПОБЕДА! Минимум очков (%1$d) +1 Трофей 🏆</string>
+    <string name="ht_match_lose">МАТЧ ОКОНЧЕН! Ваш итоговый счёт: %1$d очков</string>
+    <string name="ht_rules_title">Правила — Червы</string>
+    <string name="ht_rule_1">1. Цель: Избегайте штрафных очков! Когда кто-то набирает 100 очков, побеждает игрок с НАИМЕНЬШИМ счётом (+1 Трофей 🏆).</string>
+    <string name="ht_rule_2">2. Обмен карт: В начале раунда выберите 3 карты для передачи влево, вправо, напротив или без обмена (каждый 4-й раунд).</string>
+    <string name="ht_rule_3">3. Ход игры: Первым ходит владелец 2♣. Нужно ходить в масть. Взятку забирает старшая карта ведущей масти (козырей нет).</string>
+    <string name="ht_rule_4">4. Штрафы: Каждая Черва = 1 очко, Дама Пик (♠Q) = 13 очков. Начинать ход с Червей нельзя, пока их не сбросят, а в 1-й взятке штрафы запрещены.</string>
+    <string name="ht_rule_5">5. Прокрутить Луну: Соберите ВСЕ 26 штрафных очков за раунд — вы получите 0, а все соперники по +26 очков!</string>
+
+
+    <string name="hub_game_thousand_title">ТЫСЯЧА (1000)</string>
+    <string name="hub_game_thousand_desc">Торги и Марьяжи • Наберите 1000 очков ради Трофея</string>
+    <string name="th_contract_chip">%1$s: %2$d</string>
+    <string name="th_talon_title">ПРИКУП (3 КАРТЫ)</string>
+    <string name="th_bidding_box">Текущая ставка: %1$d</string>
+    <string name="th_declare_box">Ваш заказ: %1$d</string>
+    <string name="th_table_waiting">Сделайте первый ход во взятку</string>
+    <string name="th_pass_btn">ПАС</string>
+    <string name="th_discard_btn">СНЕСТИ (%1$d/2)</string>
+    <string name="th_play_bid_btn">ИГРАТЬ %1$d</string>
+    <string name="th_your_bid">Ваш ход на торгах (+5) или пас</string>
+    <string name="th_bot_bid">%1$s думает над ставкой...</string>
+    <string name="th_talon_won">%1$s забирает прикуп за %2$d!</string>
+    <string name="th_discard_hint">Выберите 2 карты — по 1 каждому сопернику</string>
+    <string name="th_declare_hint">Подтвердите заказ или поднимите на +5</string>
+    <string name="th_round_over">Раунд окончен! Изменение счёта: %1$s очков</string>
+    <string name="th_match_win">ПОБЕДА! Вы набрали %1$d очков +1 Трофей 🏆</string>
+    <string name="th_match_lose">МАТЧ ОКОНЧЕН! Соперник набрал 1000 очков (Ваш счёт: %1$d)</string>
+    <string name="th_rules_title">Правила — Тысяча (1000)</string>
+    <string name="th_rule_1">1. Цель: Первым наберите 1000 очков, чтобы получить +1 Трофей 🏆. Колода 24 карты (9, В, Д, К, 10, Т — всего 120 очков).</string>
+    <string name="th_rule_2">2. Очки и старшинство: Т = 11, 10 = 10, К = 4, Д = 3, В = 2, 9 = 0. Старшинство: 9 &lt; В &lt; Д &lt; К &lt; 10 &lt; Т.</string>
+    <string name="th_rule_3">3. Торги и прикуп: Торги от 100 с шагом 5. Победитель открывает прикуп (3 карты), берёт его и отдаёт по 1 карте соперникам.</string>
+    <string name="th_rule_4">4. Марьяжи (К + Д): Заход с К или Д при наличии пары назначает козырь и даёт бонус: ♥100, ♦80, ♣60, ♠40.</string>
+    <string name="th_rule_5">5. Бочка и Болты: На 880 очках (Бочка) нужно взять заказ 120+ за 3 попытки (иначе -120). Три раунда с 0 очков (3 болта) = штраф -120.</string>
+
+    <string name="th_surrender_btn">РАСПИСАТЬ (-%1$d)</string>
 </resources>

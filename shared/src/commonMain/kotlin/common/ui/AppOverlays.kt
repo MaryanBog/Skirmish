@@ -13,7 +13,9 @@ enum class AppScreen {
     BLACKJACK_GAME,
     POKER_GAME,
     BRIDGE_GAME,
-    SOLITAIRE_GAME
+    SOLITAIRE_GAME,
+    HEARTS_GAME,
+    THOUSAND_GAME
 }
 
 @Composable
@@ -23,13 +25,13 @@ fun AppCollectionRouter(
     onClose: () -> Unit
 ) {
     when (currentScreen) {
-        AppScreen.BRIDGE_GAME -> {
+        AppScreen.BRIDGE_GAME, AppScreen.THOUSAND_GAME -> {
             DurakCollectionScreen(
                 use52Cards = false,
                 onBack = onClose
             )
         }
-        AppScreen.BLACKJACK_GAME, AppScreen.POKER_GAME, AppScreen.SOLITAIRE_GAME -> {
+        AppScreen.BLACKJACK_GAME, AppScreen.POKER_GAME, AppScreen.SOLITAIRE_GAME, AppScreen.HEARTS_GAME -> {
             DurakCollectionScreen(
                 use52Cards = true,
                 onBack = onClose
@@ -64,10 +66,16 @@ fun AppDialogsHost(
     onDismissFullRules: () -> Unit,
     onToggleSound: () -> Unit,
     onToggleMusic: () -> Unit,
+    visibleGames: Set<HubGameType> = HubGameType.entries.toSet(),
+    onVisibleGamesChange: (Set<HubGameType>) -> Unit = {},
+    onSelectLanguage: (String) -> Unit = {},
+    appVersion: String = "2.3",
     onToggleLanguage: () -> Unit,
     onExitMatch: () -> Unit,
     onBackToHub: () -> Unit,
-    onExitApp: () -> Unit
+    onExitApp: () -> Unit,
+    deskLayout: HubDeskLayout = HubDeskLayout.NORMAL,
+    onDeskLayoutChange: (HubDeskLayout) -> Unit = {}
 ) {
     val isHub = currentScreen == AppScreen.HUB
     val isDurakContext = currentScreen == AppScreen.DURAK_MENU || currentScreen == AppScreen.DURAK_GAME
@@ -75,6 +83,8 @@ fun AppDialogsHost(
     val isPoker = currentScreen == AppScreen.POKER_GAME
     val isBridge = currentScreen == AppScreen.BRIDGE_GAME
     val isSolitaire = currentScreen == AppScreen.SOLITAIRE_GAME
+    val isHearts = currentScreen == AppScreen.HEARTS_GAME
+    val isThousand = currentScreen == AppScreen.THOUSAND_GAME
 
     val inGame = currentScreen in listOf(
         AppScreen.SKIRMISH_GAME,
@@ -82,7 +92,9 @@ fun AppDialogsHost(
         AppScreen.BLACKJACK_GAME,
         AppScreen.POKER_GAME,
         AppScreen.BRIDGE_GAME,
-        AppScreen.SOLITAIRE_GAME
+        AppScreen.SOLITAIRE_GAME,
+        AppScreen.HEARTS_GAME,
+        AppScreen.THOUSAND_GAME
     )
 
     val canBackToHub = currentScreen in listOf(
@@ -91,17 +103,21 @@ fun AppDialogsHost(
         AppScreen.BLACKJACK_GAME,
         AppScreen.POKER_GAME,
         AppScreen.BRIDGE_GAME,
-        AppScreen.SOLITAIRE_GAME
+        AppScreen.SOLITAIRE_GAME,
+        AppScreen.HEARTS_GAME,
+        AppScreen.THOUSAND_GAME
     )
 
     if (showMenu) {
-        SettingsMenuDialog(
+        SettingsScreen(
             isHub = isHub,
             isDurak = isDurakContext,
             isBlackjack = isBlackjack,
             isPoker = isPoker,
             isBridge = isBridge,
             isSolitaire = isSolitaire,
+            isHearts = isHearts,
+            isThousand = isThousand,
             use52Cards = durakUse52Cards,
             inGame = inGame,
             canBackToHub = canBackToHub,
@@ -113,6 +129,12 @@ fun AppDialogsHost(
             onOpenCollection = onOpenCollection,
             onToggleSound = onToggleSound,
             onToggleMusic = onToggleMusic,
+            visibleGames = visibleGames,
+            onVisibleGamesChange = onVisibleGamesChange,
+            deskLayout = deskLayout,
+            onDeskLayoutChange = onDeskLayoutChange,
+            onSelectLanguage = onSelectLanguage,
+            appVersion = appVersion,
             onToggleLanguage = onToggleLanguage,
             onExitMatch = onExitMatch,
             onBackToHub = onBackToHub,
@@ -122,6 +144,8 @@ fun AppDialogsHost(
 
     if (showQuickRules) {
         when (currentScreen) {
+            AppScreen.THOUSAND_GAME -> ThousandQuickRulesDialog(onDismiss = onDismissQuickRules)
+            AppScreen.HEARTS_GAME -> HeartsQuickRulesDialog(onDismiss = onDismissQuickRules)
             AppScreen.SOLITAIRE_GAME -> SolitaireQuickRulesDialog(onDismiss = onDismissQuickRules)
             AppScreen.BRIDGE_GAME -> BridgeQuickRulesDialog(onDismiss = onDismissQuickRules)
             AppScreen.POKER_GAME -> PokerQuickRulesDialog(onDismiss = onDismissQuickRules)

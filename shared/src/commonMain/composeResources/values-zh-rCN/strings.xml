@@ -214,7 +214,16 @@
     <string name="bot_short_3">格罗姆</string>
     <string name="bot_short_4">妮克丝</string>
 
-    <string name="settings_title">设置与信息</string>
+    <string name="settings_audio">音频</string>
+    <string name="settings_desk_layout">桌面布局</string>
+    <string name="settings_desk_normal">普通</string>
+    <string name="settings_desk_compact">紧凑</string>
+    <string name="settings_sound">音效</string>
+    <string name="settings_music">音乐</string>
+    <string name="settings_modules">游戏模块</string>
+    <string name="settings_modules_min">至少启用一个游戏。</string>
+    <string name="settings_about">关于应用</string>
+    <string name="settings_title">设置</string>
     <string name="settings_language">语言：简体中文</string>
     <string name="settings_collection">战士图鉴（151）</string>
     <string name="btn_close">关闭</string>
@@ -384,7 +393,7 @@
     <string name="br_rules_title">快速规则 — 101 纸牌 (Bridge)</string>
     <string name="br_rule_1">1. 目标：每局率先出完手牌，对手根据剩余手牌计罚分。坚持在101分以下淘汰对手即可获得 +1 奖杯 🏆！</string>
     <string name="br_rule_2">2. 出牌规则：打出与弃牌堆顶牌花色或点数相同的牌（或任意Q）。同点数多张牌可连续打出。</string>
-    <string name="br_rule_3">3. 特殊牌：6 = 下家摸1张并跳过；7 = 下家摸2张并跳过；A = 下家跳过回合；黑桃K = 下家摸4张并跳过。</string>
+    <string name="br_rule_3">3. 功能牌：6＝下家摸1张后必须出牌；7＝下家摸2张并跳过；8＝自己继续出牌；A＝跳过；黑桃K＝下家摸4张并跳过。必须出牌时摸到可出牌为止。罚牌累加并在计分前执行。</string>
     <string name="br_rule_4">4. 皇后 Q（万能牌）：可接任何牌并指定新花色。用 Q 结束本局会给对手额外增加 +20/+40 罚分！</string>
     <string name="br_rule_5">5. 牌面分值：A=11，K=4，Q=3，J=2，6–10按牌面计分。累计恰好101分将清零为0分！</string>
 
@@ -401,4 +410,54 @@
     <string name="sol_rule_4">4. 摸牌堆：当桌面无牌可移时，点击左上角牌堆翻开新牌。</string>
     <string name="sol_rule_5">5. 自动收牌：当桌面所有暗牌都翻开后，点击“自动收牌”即可一键完成通关！</string>
 
+
+    <string name="hub_game_hearts_title">红心大战</string>
+    <string name="hub_game_hearts_desc">吃墩纸牌 • 躲避红心与黑桃Q赢取奖杯</string>
+    <string name="ht_pass_btn">传牌 (%1$d/3)</string>
+    <string name="ht_pass_left">选择 3 张牌传给左侧玩家</string>
+    <string name="ht_pass_right">选择 3 张牌传给右侧玩家</string>
+    <string name="ht_pass_across">选择 3 张牌传给对面玩家</string>
+    <string name="ht_pass_none">本局不传牌 — 梅花2先出！</string>
+    <string name="ht_table_empty">梅花2开启本局</string>
+    <string name="ht_hearts_broken">♥ 红心已破</string>
+    <string name="ht_hearts_locked">♥ 红心未破</string>
+    <string name="ht_trick_taken">%1$s 赢得本墩</string>
+    <string name="ht_round_over">本局结束！你获得 +%1$d 罚分</string>
+    <string name="ht_shoot_moon">猪羊变色！%1$s 让对手各得 +26 分！</string>
+    <string name="ht_match_win">胜利！最低分（%1$d 分）+1 奖杯 🏆</string>
+    <string name="ht_match_lose">比赛结束！你的最终得分：%1$d 分</string>
+    <string name="ht_rules_title">简明规则 — 红心大战</string>
+    <string name="ht_rule_1">1. 目标：尽量少拿罚分！当任一玩家达到 100 分时，总分最低的玩家获胜并赢得 +1 奖杯 🏆。</string>
+    <string name="ht_rule_2">2. 传牌：每局开始前选择 3 张牌，依次向左、向右、向对面传牌（第4局不传牌）。</string>
+    <string name="ht_rule_3">3. 出牌规则：持有梅花2的玩家首攻。必须跟出首攻花色，该花色最大牌吃墩（无将牌）。</string>
+    <string name="ht_rule_4">4. 罚分与破红心：每张红心 1 分，黑桃Q 13 分。红心被垫出前不可首攻红心，首墩不可出罚分牌。</string>
+    <string name="ht_rule_5">5. 猪羊变色：单局收齐全部 26 点罚分，自己得 0 分，其余三家各加 26 分！</string>
+
+
+    <string name="hub_game_thousand_title">千分牌 (1000)</string>
+    <string name="hub_game_thousand_desc">叫分与王后配 • 率先达到 1000 分赢取奖杯</string>
+    <string name="th_contract_chip">%1$s: %2$d</string>
+    <string name="th_talon_title">底牌（3 张）</string>
+    <string name="th_bidding_box">当前叫分：%1$d</string>
+    <string name="th_declare_box">你的定约：%1$d</string>
+    <string name="th_table_waiting">出牌开始本墩</string>
+    <string name="th_pass_btn">不要</string>
+    <string name="th_discard_btn">扣牌 (%1$d/2)</string>
+    <string name="th_play_bid_btn">开打 %1$d</string>
+    <string name="th_your_bid">轮到你叫分（+5）或不要</string>
+    <string name="th_bot_bid">%1$s 正在叫分...</string>
+    <string name="th_talon_won">%1$s 以 %2$d 分拿下底牌！</string>
+    <string name="th_discard_hint">选择 2 张牌，分给两位对手各 1 张</string>
+    <string name="th_declare_hint">确认定约或再加 +5 分</string>
+    <string name="th_round_over">本局结束！你的得分变化：%1$s 分</string>
+    <string name="th_match_win">胜利！你达到 %1$d 分 +1 奖杯 🏆</string>
+    <string name="th_match_lose">比赛结束！对手率先达到 1000 分（你的得分：%1$d）</string>
+    <string name="th_rules_title">简明规则 — 千分牌 (1000)</string>
+    <string name="th_rule_1">1. 目标：率先达到 1000 分获胜并赢得 +1 奖杯 🏆。使用 24 张牌（9、J、Q、K、10、A，共 120 分）。</string>
+    <string name="th_rule_2">2. 分值与大小：A=11，10=10，K=4，Q=3，J=2，9=0。牌力顺序：9 &lt; J &lt; Q &lt; K &lt; 10 &lt; A。</string>
+    <string name="th_rule_3">3. 叫分与底牌：从 100 起叫，每次加 5 分。胜者亮出并收下 3 张底牌，再分给两位对手各 1 张牌。</string>
+    <string name="th_rule_4">4. 王后配（K+Q）：首攻同花色 K 或 Q 且手中有另一张时定为主花色并加分：♥100、♦80、♣60、♠40。</string>
+    <string name="th_rule_5">5. 880 门槛与三零罚分：达到 880 分需在 3 次内完成 120+ 叫分（否则 -120 分）。累计 3 局得 0 分同样扣 120 分。</string>
+
+    <string name="th_surrender_btn">认输 (-%1$d)</string>
 </resources>

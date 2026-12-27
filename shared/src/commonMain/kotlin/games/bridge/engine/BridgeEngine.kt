@@ -11,12 +11,20 @@ import games.bridge.model.BridgePhase
 import games.bridge.model.BridgePlayer
 import games.bridge.model.BridgeState
 
-class BridgeEngine {
-    var state by mutableStateOf(BridgeState())
+import kotlin.random.Random
+
+class BridgeEngine private constructor(
+    initialState: BridgeState?,
+    private val random: Random
+) {
+    constructor() : this(null, Random.Default)
+    internal constructor(initialState: BridgeState) : this(initialState, Random(0))
+
+    var state by mutableStateOf(initialState ?: BridgeState())
         private set
 
     init {
-        startNewMatch()
+        if (initialState == null) startNewMatch()
     }
 
     fun startNewMatch() {
@@ -39,7 +47,7 @@ class BridgeEngine {
         existingPlayers: List<BridgePlayer>,
         startingPlayerIndex: Int
     ) {
-        var deck = ClassicCard.buildDeck(use52Cards = false).shuffled()
+        var deck = ClassicCard.buildDeck(use52Cards = false).shuffled(random)
         val updatedPlayers = existingPlayers.map { player ->
             if (player.isEliminated) {
                 player.copy(hand = emptyList())
@@ -67,6 +75,8 @@ class BridgeEngine {
             activePlayerIndex = validStarter,
             hasDrawnThisTurn = false,
             stackedRankValue = null,
+            mustPlay = false,
+            pendingPenalty = 0,
             roundWinnerIndex = 0,
             lastRoundPointsAdded = emptyMap(),
             lastActorIndex = null,
@@ -74,6 +84,17 @@ class BridgeEngine {
             lastDrewCard = false,
             phase = BridgePhase.PLAYING
         )
+        applyOpeningEffect(firstDiscard)
+    }
+
+    private fun applyOpeningEffect(card: ClassicCard) {
+        val count = penaltyFor(card)
+        if (count > 0) drawPenalty(state.activePlayerIndex, count)
+        if (card.rank == CardRank.SEVEN || card.rank == CardRank.ACE || BridgeRules.isKingOfSpades(card)) {
+            state = state.copy(activePlayerIndex = findNextActivePlayer(state.players, state.activePlayerIndex))
+        } else if (card.rank == CardRank.SIX) {
+            state = state.copy(mustPlay = true)
+        }
     }
 
     fun getValidCardsForHuman(): List<ClassicCard> {
@@ -84,7 +105,7 @@ class BridgeEngine {
 
     fun playHumanCard(card: ClassicCard) {
         if (!state.isHumanTurn) return
-        if (!BridgeRules.canPlayCard(card, state)) return
+        if (getValidCardsForHuman().none { it.id == card.id }) return
         playCardInternal(playerIndex = 0, card = card)
     }
 
@@ -97,6 +118,8 @@ class BridgeEngine {
             activePlayerIndex = nextIdx,
             hasDrawnThisTurn = false,
             stackedRankValue = null,
+            mustPlay = false,
+            pendingPenalty = 0,
             lastActorIndex = 0,
             lastDrewCard = false,
             phase = BridgePhase.PLAYING
@@ -104,7 +127,7 @@ class BridgeEngine {
     }
 
     fun humanDrawCard() {
-        if (!state.isHumanTurn || state.hasDrawnThisTurn || state.stackedRankValue != null) return
+        if (!state.isHumanTurn || !state.canDraw) return
         val (drawn, newDrawPile, newDiscardPile) = drawOneFromDeck(state.drawPile, state.discardPile)
         if (drawn == null) {
             humanPassTurn()
@@ -128,7 +151,7 @@ class BridgeEngine {
 
     fun humanPassTurn() {
         if (!state.isHumanTurn) return
-        if (!state.hasDrawnThisTurn && state.stackedRankValue == null) return
+        if (!state.canPass) return
 
         val lastPlayed = state.topDiscard
         if (state.stackedRankValue != null && lastPlayed != null) {
@@ -139,6 +162,8 @@ class BridgeEngine {
                 activePlayerIndex = nextIdx,
                 hasDrawnThisTurn = false,
                 stackedRankValue = null,
+            mustPlay = false,
+            pendingPenalty = 0,
                 lastActorIndex = 0,
                 lastPlayedCard = null,
                 lastDrewCard = false
@@ -168,7 +193,7 @@ class BridgeEngine {
             return
         }
 
-        if (!state.hasDrawnThisTurn) {
+        if (state.canDraw) {
             val (drawn, newDrawPile, newDiscardPile) = drawOneFromDeck(state.drawPile, state.discardPile)
             if (drawn != null) {
                 SoundEvents.onTakeCards()
@@ -193,6 +218,8 @@ class BridgeEngine {
             activePlayerIndex = nextIdx,
             hasDrawnThisTurn = false,
             stackedRankValue = null,
+            mustPlay = false,
+            pendingPenalty = 0,
             lastActorIndex = botIdx,
             lastPlayedCard = null,
             lastDrewCard = false
@@ -209,13 +236,21 @@ class BridgeEngine {
 
         SoundEvents.onCardPlay()
 
+        state = state.copy(
+            players = updatedPlayers, discardPile = newDiscard, activeSuit = card.suit,
+            pendingPenalty = state.pendingPenalty + penaltyFor(card),
+            lastActorIndex = playerIndex, lastPlayedCard = card, lastDrewCard = false
+        )
+
+        // An eight must be covered, even when it was the last card in hand.
+        if (card.rank == CardRank.EIGHT) {
+            state = state.copy(stackedRankValue = null, mustPlay = true, hasDrawnThisTurn = false)
+            return
+        }
         if (newHand.isEmpty()) {
-            finishRound(
-                playersAfterPlay = updatedPlayers,
-                discardPile = newDiscard,
-                winnerIndex = playerIndex,
-                winningCard = card
-            )
+            val target = findNextActivePlayer(state.players, playerIndex)
+            drawPenalty(target, state.pendingPenalty)
+            finishRound(state.players, state.discardPile, playerIndex, card)
             return
         }
 
@@ -227,6 +262,8 @@ class BridgeEngine {
                     activeSuit = card.suit,
                     hasDrawnThisTurn = false,
                     stackedRankValue = null,
+            mustPlay = false,
+            pendingPenalty = 0,
                     lastActorIndex = playerIndex,
                     lastPlayedCard = card,
                     lastDrewCard = false,
@@ -246,6 +283,8 @@ class BridgeEngine {
                     activePlayerIndex = nextIdx,
                     hasDrawnThisTurn = false,
                     stackedRankValue = null,
+            mustPlay = false,
+            pendingPenalty = 0,
                     lastActorIndex = playerIndex,
                     lastPlayedCard = card,
                     lastDrewCard = false
@@ -261,6 +300,7 @@ class BridgeEngine {
                 discardPile = newDiscard,
                 activeSuit = card.suit,
                 stackedRankValue = card.rank.value,
+                mustPlay = false,
                 lastActorIndex = playerIndex,
                 lastPlayedCard = card,
                 lastDrewCard = false
@@ -281,31 +321,13 @@ class BridgeEngine {
 
     private fun finalizeTurnAfterCardEffects(playerIndex: Int, lastCard: ClassicCard) {
         val nextTargetIdx = findNextActivePlayer(state.players, playerIndex)
-        val penaltyCardsCount = when {
-            BridgeRules.isKingOfSpades(lastCard) -> 4
-            lastCard.rank == CardRank.SEVEN -> 2
-            lastCard.rank == CardRank.SIX -> 1
-            else -> 0
-        }
-        val skipsNext = penaltyCardsCount > 0 || lastCard.rank == CardRank.ACE
-
-        var currentPlayers = state.players
-        var currentDraw = state.drawPile
-        var currentDiscard = state.discardPile
-
-        if (penaltyCardsCount > 0) {
-            val drawnList = mutableListOf<ClassicCard>()
-            repeat(penaltyCardsCount) {
-                val (c, dPile, discPile) = drawOneFromDeck(currentDraw, currentDiscard)
-                currentDraw = dPile
-                currentDiscard = discPile
-                if (c != null) drawnList.add(c)
-            }
-            SoundEvents.onTakeCards()
-            currentPlayers = currentPlayers.map { p ->
-                if (p.index == nextTargetIdx) p.copy(hand = p.hand + drawnList) else p
-            }
-        }
+        val penaltyCardsCount = state.pendingPenalty
+        val skipsNext = lastCard.rank == CardRank.SEVEN || lastCard.rank == CardRank.ACE ||
+            (lastCard.rank == CardRank.KING && penaltyCardsCount > 0)
+        drawPenalty(nextTargetIdx, penaltyCardsCount)
+        val currentPlayers = state.players
+        val currentDraw = state.drawPile
+        val currentDiscard = state.discardPile
 
         val finalNextPlayer = if (skipsNext) {
             findNextActivePlayer(currentPlayers, nextTargetIdx)
@@ -320,10 +342,35 @@ class BridgeEngine {
             activePlayerIndex = finalNextPlayer,
             hasDrawnThisTurn = false,
             stackedRankValue = null,
+            mustPlay = lastCard.rank == CardRank.SIX,
+            pendingPenalty = 0,
             lastActorIndex = playerIndex,
             lastPlayedCard = lastCard,
             lastDrewCard = false
         )
+    }
+
+    private fun penaltyFor(card: ClassicCard): Int = when {
+        BridgeRules.isKingOfSpades(card) -> 4
+        card.rank == CardRank.SEVEN -> 2
+        card.rank == CardRank.SIX -> 1
+        else -> 0
+    }
+
+    private fun drawPenalty(target: Int, count: Int) {
+        if (count == 0) return
+        var draw = state.drawPile
+        var discard = state.discardPile
+        val cards = mutableListOf<ClassicCard>()
+        repeat(count) {
+            val (card, nextDraw, nextDiscard) = drawOneFromDeck(draw, discard)
+            draw = nextDraw
+            discard = nextDiscard
+            if (card != null) cards.add(card)
+        }
+        if (cards.isNotEmpty()) SoundEvents.onTakeCards()
+        state = state.copy(drawPile = draw, discardPile = discard,
+            players = state.players.map { if (it.index == target) it.copy(hand = it.hand + cards) else it })
     }
 
     private fun finishRound(
@@ -381,6 +428,8 @@ class BridgeEngine {
             lastRoundPointsAdded = pointsAddedMap,
             hasDrawnThisTurn = false,
             stackedRankValue = null,
+            mustPlay = false,
+            pendingPenalty = 0,
             lastActorIndex = winnerIndex,
             lastPlayedCard = winningCard,
             lastDrewCard = false,
@@ -399,7 +448,7 @@ class BridgeEngine {
             return Triple(null, drawPile, discardPile)
         }
         val topCard = discardPile.last()
-        val recycled = discardPile.dropLast(1).shuffled()
+        val recycled = discardPile.dropLast(1).shuffled(random)
         return Triple(recycled.first(), recycled.drop(1), listOf(topCard))
     }
 

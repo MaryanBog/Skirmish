@@ -12,7 +12,9 @@ import games.skirmish.model.SkirmishGameState
 import games.skirmish.model.TablePair
 import games.skirmish.model.TurnPhase
 
-class SkirmishEngine {
+class SkirmishEngine(private val random: kotlin.random.Random = kotlin.random.Random.Default) {
+
+    internal val botTurnHistory = SkirmishBotTurnHistory()
 
     var state by mutableStateOf(SkirmishGameState())
         private set
@@ -31,8 +33,9 @@ class SkirmishEngine {
     }
 
     private fun startRound(roundNumber: Int, startingAttacker: Int) {
+        botTurnHistory.reset()
         val n = state.playersCount
-        val shuffled = CardCatalog.allCards.shuffled()
+        val shuffled = CardCatalog.allCards.shuffled(random)
         val playableSize = n * 7 * 3
         val playable = shuffled.take(playableSize)
         val unused = shuffled.drop(playableSize)

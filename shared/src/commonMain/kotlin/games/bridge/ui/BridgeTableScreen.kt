@@ -43,7 +43,7 @@ fun BridgeTableScreen(
     val bots = s.players.filter { !it.isHuman }
     val validCards = if (s.isHumanTurn) engine.getValidCardsForHuman().toSet() else emptySet()
 
-    LaunchedEffect(s.phase, s.activePlayerIndex, s.hasDrawnThisTurn, s.stackedRankValue, s.discardPile.size) {
+    LaunchedEffect(s.phase, s.activePlayerIndex, s.hasDrawnThisTurn, s.stackedRankValue, s.discardPile.size, s.drawPile.size, s.mustPlay) {
         if (s.phase == BridgePhase.PLAYING && s.activePlayerIndex != 0) {
             delay(1500.milliseconds)
             engine.performBotStep()

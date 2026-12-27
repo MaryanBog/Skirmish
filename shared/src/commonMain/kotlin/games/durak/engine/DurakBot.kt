@@ -57,10 +57,6 @@ object DurakBot {
     ): ClassicCard? {
         val bot = state.players[botIdx]
         val defenderHandSize = bot.hand.size
-        val tableCards = state.table.fold(0) { total, pair ->
-            total + if (pair.defense == null) 1 else 2
-        }
-
         val trumpCards = validCards.filter {
             it.suit == state.trumpSuit
         }
@@ -83,31 +79,11 @@ object DurakBot {
 
         /*
          * Здесь доступны только козыри.
-         * Иногда выгоднее взять карты и сохранить козырь.
+         * Используем доступный козырь, чтобы не повторять обмен картами.
          */
         val cheapestTrump = trumpCards.minByOrNull {
             defenseScore(it, state, defenderHandSize)
         } ?: return validCards.first()
-
-        val takingPenalty = calculateTakingPenalty(
-            state = state,
-            defenderHandSize = defenderHandSize,
-            tableCards = tableCards
-        )
-
-        val trumpCost = defenseScore(
-            card = cheapestTrump,
-            state = state,
-            handSize = defenderHandSize
-        )
-
-        /*
-         * Если принятие карт дешевле использования козыря,
-         * возвращаем null — движок заставит бота взять карты.
-         */
-        if (takingPenalty < trumpCost) {
-            return null
-        }
 
         return cheapestTrump
     }
@@ -221,44 +197,6 @@ object DurakBot {
         return score
     }
 
-    private fun calculateTakingPenalty(
-        state: DurakState,
-        defenderHandSize: Int,
-        tableCards: Int
-    ): Int {
-        var score = tableCards * TAKEN_CARD_COST
-
-        val resultingHandSize = defenderHandSize + tableCards
-
-        /*
-         * Большая рука опасна, особенно когда колода уже пуста.
-         */
-        if (resultingHandSize >= 10) {
-            score += OVERLOAD_PENALTY
-        }
-
-        if (resultingHandSize >= 14) {
-            score += VERY_LARGE_HAND_PENALTY
-        }
-
-        /*
-         * При пустой колоде брать карты намного опаснее.
-         */
-        if (state.deck.isEmpty()) {
-            score += EMPTY_DECK_TAKING_PENALTY
-        }
-
-        /*
-         * Если на столе всего одна карта и колода ещё есть,
-         * иногда выгоднее принять её, чем потратить козырь.
-         */
-        if (tableCards == 1 && state.deck.isNotEmpty()) {
-            score -= SMALL_ATTACK_TAKING_DISCOUNT
-        }
-
-        return score
-    }
-
     private const val TRUMP_COST = 1_000
     private const val ENDGAME_TRUMP_COST = 180
 
@@ -274,9 +212,4 @@ object DurakBot {
 
     private const val HIGH_CARD_RESERVE_COST = 80
 
-    private const val TAKEN_CARD_COST = 100
-    private const val OVERLOAD_PENALTY = 500
-    private const val VERY_LARGE_HAND_PENALTY = 1_000
-    private const val EMPTY_DECK_TAKING_PENALTY = 350
-    private const val SMALL_ATTACK_TAKING_DISCOUNT = 80
 }

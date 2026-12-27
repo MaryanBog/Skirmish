@@ -10,13 +10,13 @@ import model.DurakPhase
 import model.DurakPlayer
 import model.DurakState
 
-class DurakEngine {
+class DurakEngine(private val random: kotlin.random.Random = kotlin.random.Random.Default) {
     var state by mutableStateOf(DurakState())
         private set
 
     fun startNewGame(playerCount: Int = state.playerCount, use52Cards: Boolean = state.use52Cards) {
         val count = playerCount.coerceIn(2, 4)
-        val shuffled = ClassicCard.buildDeck(use52Cards).shuffled().toMutableList()
+        val shuffled = ClassicCard.buildDeck(use52Cards).shuffled(random).toMutableList()
 
         val bottomTrump = shuffled.last()
         val trump = bottomTrump.suit
